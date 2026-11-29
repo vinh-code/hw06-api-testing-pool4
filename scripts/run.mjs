@@ -11,7 +11,7 @@ const upstream = 'https://github.com/ttbhanh/eshop-sut.git';
 const mode = process.argv[2] ?? 'full';
 if (!['full', 'ci'].includes(mode)) throw new Error('Use full or ci');
 const work = path.join(root, '.work', 'sut');
-const backend = path.join(work, 'backend');
+const sourceBackend = path.join(work, 'backend');
 const output = path.resolve(process.env.HW06_OUTPUT ?? path.join(root, 'raw-results', mode));
 const base = 'http://127.0.0.1:3000';
 const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, stdio: 'inherit' });
@@ -23,7 +23,19 @@ if (!fs.existsSync(path.join(work, '.git'))) {
   run('git', ['clone', fs.existsSync(path.join(sibling, '.git')) ? sibling : upstream, work]);
 }
 run('git', ['checkout', '--detach', revision], work);
-if (!fs.existsSync(path.join(backend, 'node_modules/sqlite3'))) run('npm', ['ci'], backend);
+if (!fs.existsSync(path.join(sourceBackend, 'node_modules/sqlite3'))) run('npm', ['ci'], sourceBackend);
+
+const runtime = fs.mkdtempSync(path.join(root, '.work', 'backend-run-'));
+const backend = path.join(runtime, 'backend');
+fs.mkdirSync(backend);
+for (const filename of ['server.js', 'database.js']) {
+  const content = execFileSync('git', ['show', revision + ':backend/' + filename], { cwd: work });
+  fs.writeFileSync(path.join(backend, filename), content);
+}
+fs.symlinkSync(path.join(sourceBackend, 'node_modules'), path.join(backend, 'node_modules'), 'dir');
+if (mode === 'ci') {
+  run('git', ['apply', path.join(root, 'patches', 'ci-reference-contract.patch')], runtime);
+}
 
 try {
   await fetch(base, { signal: AbortSignal.timeout(350) });
@@ -54,7 +66,7 @@ try {
   if (process.env.HW06_STUDENT_ID) {
     runEnvironment.values.find((entry) => entry.key === 'studentId').value = process.env.HW06_STUDENT_ID;
   }
-  const summaries = new Map(readCases().filter((item) => mode !== 'ci' || item.ci)
+  const summaries = new Map(readCases()
     .map((item) => [item.id, { id: item.id, pool: item.pool, title: item.title, endpoint: item.endpoint, assertions: [], observed: {} }]));
   const fixtureFailures = [];
   const consoleProof = [];
@@ -107,7 +119,7 @@ try {
     ...item, pass: Object.hasOwn(item.observed, 'status') && item.assertions.length > 0 && item.assertions.every((assertion) => assertion.pass),
   }));
   const result = {
-    mode, base, revision, studentId: runEnvironment.values.find((entry) => entry.key === 'studentId').value,
+    mode, build: mode === 'ci' ? 'CI reference patch' : 'original EShop', base, revision, studentId: runEnvironment.values.find((entry) => entry.key === 'studentId').value,
     ranAt: new Date().toISOString(), cases,
     requests: summary.run.stats.requests.total,
     assertions: summary.run.stats.assertions.total,
@@ -133,4 +145,5 @@ try {
     await once(server, 'exit');
   }
   serverLog.end();
+  fs.rmSync(runtime, { recursive: true, force: true });
 }

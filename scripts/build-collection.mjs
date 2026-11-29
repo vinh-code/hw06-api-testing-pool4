@@ -192,10 +192,10 @@ export function makeCollection(mode, demoFailure = false) {
   const cases = readCases();
   const groups = Object.entries(endpoints).map(([pool, endpoint]) => ({
     name: `Pool ${pool} | ${endpoint}`,
-    item: cases.filter((item) => item.pool === pool && (mode !== 'ci' || item.ci))
+    item: cases.filter((item) => item.pool === pool)
       .map((item) => caseFolder(item, demoFailure)),
   }));
-  return collection(mode === 'ci' ? 'HW06 | CI regression selection' : 'HW06 | Pool 4 contract tests', [
+  return collection(mode === 'ci' ? 'HW06 | Full contract on CI reference build' : 'HW06 | Pool 4 contract tests', [
     { name: 'Session setup', item: [login('user'), login('admin')] },
     ...groups,
   ]);

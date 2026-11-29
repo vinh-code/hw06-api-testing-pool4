@@ -1,0 +1,193 @@
+--- a/backend/server.js
++++ b/backend/server.js
+@@ -116,22 +116,19 @@
+ });
+ 
+ app.put("/api/users/me", authenticateToken, (req, res) => {
+-  const { name, shipping_address, phone, role } = req.body;
+-
+-  let query = "UPDATE users SET name = ?, shipping_address = ?, phone = ?";
+-  let params = [name, shipping_address, phone];
+-
+-  if (role) {
+-    query += ", role = ?";
+-    params.push(role);
++  const { name, shipping_address, phone } = req.body;
++  if (typeof name !== "string" || typeof shipping_address !== "string" ||
++      typeof phone !== "string" || !/^0[0-9]{9,10}$/.test(phone)) {
++    return res.status(400).json({ error: "Invalid profile fields" });
+   }
+-  query += " WHERE id = ?";
+-  params.push(req.user.id);
+-
+-  db.run(query, params, function (err) {
+-    if (err) return res.status(500).json({ error: err.message });
+-    res.json({ message: "Profile updated" });
+-  });
++  db.run(
++    "UPDATE users SET name = ?, shipping_address = ?, phone = ? WHERE id = ?",
++    [name, shipping_address, phone, req.user.id],
++    function (err) {
++      if (err) return res.status(500).json({ error: "Could not update profile" });
++      res.json({ message: "Profile updated" });
++    },
++  );
+ });
+ 
+ // ==========================================
+@@ -360,82 +357,43 @@
+ });
+ 
+ // POST apply-coupon
+-app.post("/api/apply-coupon", (req, res) => {
+-  const { code, total_amount, user_id } = req.body;
+-
+-  if (!code)
+-    return res.status(400).json({ error: "Vui lòng nhập mã giảm giá" });
+-
++app.post("/api/apply-coupon", authenticateToken, (req, res) => {
++  const { code, total_amount } = req.body;
++  if (typeof code !== "string" || !code.trim() || !Number.isFinite(total_amount)) {
++    return res.status(400).json({ error: "Invalid coupon request" });
++  }
+   db.get(
+     "SELECT * FROM coupons WHERE code = ? AND is_active = 1",
+     [code],
+-    (err, coupon) => {
+-      if (!coupon) {
+-        return res
+-          .status(404)
+-          .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
++    (error, coupon) => {
++      if (error) return res.status(500).json({ error: "Could not read coupon" });
++      if (!coupon) return res.status(404).json({ error: "Coupon not found" });
++      if (total_amount < coupon.min_order_amount) {
++        return res.status(400).json({ error: "Order is below coupon minimum" });
+       }
+-
+-      if (total_amount > coupon.min_order_amount) {
+-        const now = new Date();
+-        const expiry = new Date(coupon.expired_at);
+-        if (expiry < now) {
+-          return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
+-        }
+-
+-        if (user_id) {
+-          db.get(
+-            "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
+-            [coupon.id, user_id],
+-            (err, result) => {
+-              if (result.usage_count >= coupon.max_uses_per_user) {
+-                return res.status(400).json({
+-                  error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
+-                });
+-              }
+-
+-              let discount_amount = 0;
+-              if (coupon.type === "percent") {
+-                discount_amount = Math.floor(
+-                  total_amount * (1 - coupon.discount_value),
+-                );
+-              } else {
+-                discount_amount = coupon.discount_value;
+-              }
+-
+-              const final_amount = total_amount - discount_amount;
+-              return res.json({
+-                success: true,
+-                coupon_id: coupon.id,
+-                discount_amount,
+-                final_amount,
+-                message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+-              });
+-            },
+-          );
+-        } else {
+-          let discount_amount = 0;
+-          if (coupon.type === "percent") {
+-            discount_amount = Math.floor(
+-              total_amount * (1 - coupon.discount_value),
+-            );
+-          } else {
+-            discount_amount = coupon.discount_value;
++      if (Date.now() >= Date.parse(coupon.expired_at)) {
++        return res.status(400).json({ error: "Coupon expired" });
++      }
++      db.get(
++        "SELECT COUNT(*) AS usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
++        [coupon.id, req.user.id],
++        (usageError, usage) => {
++          if (usageError) return res.status(500).json({ error: "Could not read usage" });
++          if (usage.usage_count >= coupon.max_uses_per_user) {
++            return res.status(400).json({ error: "Coupon usage limit reached" });
+           }
+-          const final_amount = total_amount - discount_amount;
+-          return res.json({
++          const discountAmount = coupon.type === "percent"
++            ? total_amount * coupon.discount_value / 100
++            : coupon.discount_value;
++          res.json({
+             success: true,
+             coupon_id: coupon.id,
+-            discount_amount,
+-            final_amount,
+-            message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
++            discount_amount: discountAmount,
++            final_amount: total_amount - discountAmount,
++            message: "Coupon applied",
+           });
+-        }
+-      } else {
+-        return res.status(400).json({
+-          error: `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`,
+-        });
+-      }
++        },
++      );
+     },
+   );
+ });
+@@ -455,26 +413,26 @@
+ 
+ // ADMIN: CRUD Coupons
+ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
+-  const {
+-    code,
+-    type,
+-    discount_value,
+-    min_order_amount,
+-    expired_at,
+-    max_uses_per_user,
+-  } = req.body;
++  if (req.user.role !== "admin") return res.status(403).json({ error: "Forbidden" });
++  const { code, type, discount_value, min_order_amount, expired_at, max_uses_per_user } = req.body;
++  if (typeof code !== "string" || !code.trim() ||
++      !["fixed", "percent"].includes(type) ||
++      !Number.isFinite(discount_value) || discount_value <= 0 ||
++      !Number.isFinite(min_order_amount) || min_order_amount < 0 ||
++      typeof expired_at !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(expired_at) ||
++      !Number.isFinite(Date.parse(expired_at)) ||
++      new Date(expired_at).toISOString().slice(0, 10) !== expired_at ||
++      !Number.isInteger(max_uses_per_user) || max_uses_per_user < 1) {
++    return res.status(400).json({ error: "Invalid coupon definition" });
++  }
+   db.run(
+     "INSERT INTO coupons (code, type, discount_value, min_order_amount, expired_at, max_uses_per_user) VALUES (?, ?, ?, ?, ?, ?)",
+-    [
+-      code,
+-      type,
+-      discount_value,
+-      min_order_amount,
+-      expired_at,
+-      max_uses_per_user || 1,
+-    ],
++    [code, type, discount_value, min_order_amount, expired_at, max_uses_per_user],
+     function (err) {
+-      if (err) return res.status(500).json({ error: err.message });
++      if (err?.code === "SQLITE_CONSTRAINT") {
++        return res.status(409).json({ error: "Coupon code already exists" });
++      }
++      if (err) return res.status(500).json({ error: "Could not create coupon" });
+       res.json({ message: "Coupon created", id: this.lastID });
+     },
+   );
