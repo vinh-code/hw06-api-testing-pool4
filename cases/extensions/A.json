@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A-36",
+    "title": "Round-trip a leading-zero phone as a string",
+    "basis": "FR-04; API 2.2",
+    "expect": "profile",
+    "patch": {
+      "phone": "0123456789"
+    },
+    "whyMissed": "The draft tested an accepted phone and a general profile read-back. It did not use a different leading-zero probe and assert exact string persistence.",
+    "verify": "submitted"
+  },
+  {
+    "id": "A-37",
+    "title": "Updating a regular profile leaves the admin profile unchanged",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Hồ sơ khách thử nghiệm",
+      "phone": "0834567890"
+    },
+    "whyMissed": "The draft verified identity within one account at a time. It did not compare a second fixture account before and after the update.",
+    "before": "profileSnapshot",
+    "verify": "unchanged",
+    "snapshotAuth": "admin"
+  },
+  {
+    "id": "A-38",
+    "title": "Reject an explicit null phone and preserve the prior profile",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": null
+    },
+    "whyMissed": "The phone partitions covered several incorrect JSON types but omitted explicit null and its effect on stored values.",
+    "before": "profileSnapshot",
+    "verify": "unchanged"
+  },
+  {
+    "id": "A-39",
+    "title": "Reject a valid-looking phone with a trailing space",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "0912345678 "
+    },
+    "whyMissed": "The draft tested an embedded space. It omitted whitespace at the end, which can be accepted accidentally by normalization or weak validation."
+  },
+  {
+    "id": "A-40",
+    "title": "Repeating an identical PUT keeps the same persisted profile",
+    "basis": "FR-04; API 2.2",
+    "expect": "profile",
+    "patch": {
+      "name": "Bản cập nhật gửi lại",
+      "phone": "03456789012"
+    },
+    "whyMissed": "The original sequence sent two different bodies. It did not check the observable final profile after a retry of the same request.",
+    "before": "profileRepeat",
+    "verify": "submitted"
+  }
+]
