@@ -1,0 +1,260 @@
+[
+  {
+    "id": "A-01",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-02",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-03",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-04",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "A rejection response alone cannot establish that invalid profile data was discarded. Capture the existing profile and compare the persisted fields afterward.",
+    "correction": {
+      "before": "profileSnapshot",
+      "verify": "unchanged"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-05",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-06",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "The phone can violate FR-04 even at a valid length. Check that the rejected update leaves the stored profile unchanged.",
+    "correction": {
+      "before": "profileSnapshot",
+      "verify": "unchanged"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-07",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-08",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-09",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-10",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-11",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-12",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-13",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-14",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-15",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-16",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-17",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-18",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-19",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-20",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-21",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-22",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-23",
+    "draftStatus": "INVALID",
+    "reviewReason": "The document provides a single-line example and leaves multiline support unspecified. Validate a second ordinary Unicode delivery address instead.",
+    "correction": {
+      "title": "Accept an ordinary Unicode address",
+      "patch": {
+        "shipping_address": "12 Nguyễn Huệ, Quận 1, TP.HCM"
+      }
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-24",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-25",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-26",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-27",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-28",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-29",
+    "draftStatus": "VALID",
+    "reviewReason": "SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-30",
+    "draftStatus": "VALID",
+    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-31",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "The API spec leaves exact acknowledgment keys unspecified. Limit the contract assertion to a successful status with a JSON object and record that scope.",
+    "correction": {
+      "title": "Return a successful JSON acknowledgment"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-32",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-33",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04; SEC-06 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-34",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "A-35",
+    "draftStatus": "VALID",
+    "reviewReason": "Use the seeded administrator’s own session and compare its role before and after an ordinary self-update.",
+    "correction": {},
+    "reviewer": "Codex"
+  }
+]
