@@ -16,10 +16,13 @@ export function readCases() {
   for (const pool of Object.keys(endpoints)) {
     const load = (folder) => JSON.parse(fs.readFileSync(path.join(root, 'cases', folder, pool + '.json'), 'utf8'));
     const reviews = new Map(load('audit').map((item) => [item.id, item]));
-    for (const draft of load('raw')) {
+    const drafts = load('raw').map((draft) => {
       const review = reviews.get(draft.id);
       if (!review) throw new Error('Missing review for ' + draft.id);
-      const item = { ...draft, ...review.correction, pool, endpoint: endpoints[pool], review };
+      return { ...draft, ...review.correction, review };
+    });
+    for (const draft of [...drafts, ...load('extensions')]) {
+      const item = { ...draft, pool, endpoint: endpoints[pool] };
       item.body = { ...defaults[pool], ...item.patch };
       if (pool === 'C' && !Object.hasOwn(item.patch, 'code')) item.body.code = 'HW06-' + item.id;
       for (const key of item.omit ?? []) delete item.body[key];
@@ -51,7 +54,7 @@ function request(name, method, route, { auth, body, wire, tests, description }) 
     header.push({ key: 'Content-Type', value: 'application/json' });
     definition.body = {
       mode: 'raw',
-      raw: wire ?? js(body).replaceAll('"{{userId}}"', '{{userId}}').replaceAll('"{{verifyCouponId}}"', '{{verifyCouponId}}'),
+      raw: wire ?? js(body).replaceAll('"{{userId}}"', '{{userId}}').replaceAll('"{{adminId}}"', '{{adminId}}').replaceAll('"{{verifyCouponId}}"', '{{verifyCouponId}}'),
       options: { raw: { language: 'json' } },
     };
   }
@@ -65,7 +68,7 @@ function login(role) {
       test('Fixture login succeeds with a nonempty token', success + ' pm.expect(pm.response.json().token).to.be.a("string").and.not.empty;'),
       'if (pm.response.code === 200) {',
       `  pm.collectionVariables.set("${role}Token", pm.response.json().token);`,
-      role === 'user' ? '  pm.collectionVariables.set("userId", pm.response.json().user.id);' : '',
+      `  pm.collectionVariables.set("${role}Id", pm.response.json().user.id);`,
       '}',
     ],
   });
@@ -85,26 +88,45 @@ function readProfile(item, auth, name, check) {
 
 function setup(item, auth) {
   if (item.before === 'profileSnapshot') {
-    return [readProfile(item, auth, 'Capture original profile fields',
+    return [readProfile(item, item.snapshotAuth ?? auth, 'Capture original profile fields',
       `const value = pm.response.json(); const fields = ${js(profileFields)};
       const snapshot = fields.map(key => value[key]); pm.collectionVariables.set("${item.id}-before", JSON.stringify(snapshot));`)];
   }
-  if (item.before === 'profileUpdate') {
+  if (item.before === 'profileUpdate' || item.before === 'profileRepeat') {
     return [request('Setup | write initial profile', 'PUT', '/api/users/me', {
       auth,
-      body: { ...defaults.A, name: 'Bản cập nhật thứ nhất', phone: '0900000000' },
+      body: item.before === 'profileRepeat' ? item.body : { ...defaults.A, name: 'Bản cập nhật thứ nhất', phone: '0900000000' },
       tests: [test(item.id + ' | initial update succeeds', success)],
     })];
   }
-  if (item.before === 'deleteCoupon') {
+  if (['deleteCoupon', 'applyThenDelete', 'recreateCoupon'].includes(item.before)) {
+    const code = item.body.code;
+    const id = item.id + '-coupon-id';
+    const create = request('Setup | create temporary coupon', 'POST', '/api/admin/coupons', {
+      auth: 'admin', body: { ...defaults.C, code },
+      tests: [test(item.id + ' | create temporary coupon', success +
+        ` pm.collectionVariables.set(${js(id)}, pm.response.json().id);`)],
+    });
+    const remove = request('Setup | delete coupon', 'DELETE', '/api/admin/coupons/{{' + id + '}}', {
+      auth: 'admin', tests: [test(item.id + ' | remove temporary coupon', success)],
+    });
+    if (item.before !== 'applyThenDelete') return [create, remove];
+    const preview = request('Setup | apply before deletion', 'POST', '/api/apply-coupon', {
+      auth, body: item.body,
+      tests: [test(item.id + ' | coupon applies before deletion', success + amountCheck([25000, 575000]))],
+    });
+    return [create, preview, remove];
+  }
+  if (item.before === 'recordUsage') {
     return [
-      request('Setup | create deletable coupon', 'POST', '/api/admin/coupons', {
-        auth: 'admin',
-        body: { ...defaults.C, code: 'HW06-DELETED' },
-        tests: [test(item.id + ' | create temporary coupon', success + ' pm.collectionVariables.set("deletedFixtureId", pm.response.json().id);')],
+      request('Setup | apply before usage', 'POST', '/api/apply-coupon', {
+        auth, body: item.body,
+        tests: [test(item.id + ' | apply before first usage', success + amountCheck([100000, 500000]) +
+          ' pm.collectionVariables.set("verifyCouponId", result.coupon_id);')],
       }),
-      request('Setup | delete coupon', 'DELETE', '/api/admin/coupons/{{deletedFixtureId}}', {
-        auth: 'admin', tests: [test(item.id + ' | remove temporary coupon', success)],
+      request('Setup | record one coupon use', 'POST', '/api/coupon-usage', {
+        auth, body: { coupon_id: '{{verifyCouponId}}' },
+        tests: [test(item.id + ' | record one use', success)],
       }),
     ];
   }
@@ -125,7 +147,7 @@ function verification(item, auth) {
       for (const key of ${js(profileFields)}) pm.expect(actual[key], key).to.eql(expected[key]);`)];
   }
   if (item.verify === 'unchanged') {
-    return [readProfile(item, auth, 'Verify rejected request had no side effect',
+    return [readProfile(item, item.snapshotAuth ?? auth, 'Verify another or unchanged profile',
       `const actual = pm.response.json(); const fields = ${js(profileFields)};
       pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get("${item.id}-before")));`)];
   }
@@ -139,8 +161,8 @@ function verification(item, auth) {
   }
   if (item.verify === 'created') {
     return [request('Verify | apply created coupon', 'POST', '/api/apply-coupon', {
-      auth: 'user', body: { code: item.body.code, total_amount: 200000, user_id: '{{userId}}' },
-      tests: [test(item.id + ' | created coupon returns expected totals', success + amountCheck([25000, 175000]))],
+      auth: 'user', body: { code: item.body.code, total_amount: item.applyTotal ?? 200000, user_id: '{{userId}}' },
+      tests: [test(item.id + ' | created coupon returns expected totals', success + amountCheck(item.applyAmounts ?? [25000, 175000]))],
     })];
   }
   if (item.verify === 'duplicateUnchanged' || item.verify === 'listed') {
@@ -167,7 +189,7 @@ function caseFolder(item, demoFailure = false) {
   }
   return {
     name: item.id + ' | ' + item.title,
-    description: item.basis,
+    description: item.whyMissed ? item.basis + ' · Extension rationale: ' + item.whyMissed : item.basis,
     item: [
       ...setup(item, auth),
       request(item.id + ' | target', method, route, { auth, body: item.body, wire: item.wire, tests }),

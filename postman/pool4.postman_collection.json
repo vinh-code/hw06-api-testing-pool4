@@ -89,7 +89,7 @@
                   "pm.test(\"Fixture login succeeds with a nonempty token\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.expect(pm.response.json().token).to.be.a(\"string\").and.not.empty; });",
                   "if (pm.response.code === 200) {",
                   "  pm.collectionVariables.set(\"adminToken\", pm.response.json().token);",
-                  "",
+                  "  pm.collectionVariables.set(\"adminId\", pm.response.json().user.id);",
                   "}"
                 ]
               }
@@ -320,7 +320,7 @@
               ]
             },
             {
-              "name": "Verify rejected request had no side effect",
+              "name": "Verify another or unchanged profile",
               "request": {
                 "method": "GET",
                 "header": [
@@ -337,7 +337,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"A-04 | Verify rejected request had no side effect\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-04-before\"))); });"
+                      "pm.test(\"A-04 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-04-before\"))); });"
                     ]
                   }
                 }
@@ -454,7 +454,7 @@
               ]
             },
             {
-              "name": "Verify rejected request had no side effect",
+              "name": "Verify another or unchanged profile",
               "request": {
                 "method": "GET",
                 "header": [
@@ -471,7 +471,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"A-06 | Verify rejected request had no side effect\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-06-before\"))); });"
+                      "pm.test(\"A-06 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-06-before\"))); });"
                     ]
                   }
                 }
@@ -1878,6 +1878,402 @@
               ]
             }
           ]
+        },
+        {
+          "name": "A-36 | Round-trip a leading-zero phone as a string",
+          "description": "FR-04; API 2.2 · Extension rationale: The draft tested an accepted phone and a general profile read-back. It did not use a different leading-zero probe and assert exact string persistence.",
+          "item": [
+            {
+              "name": "A-36 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0123456789\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-36 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Compare persisted profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-36 | Compare persisted profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const expected = {\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0123456789\"};\n      for (const key of [\"name\",\"shipping_address\",\"phone\"]) pm.expect(actual[key], key).to.eql(expected[key]); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-37 | Updating a regular profile leaves the admin profile unchanged",
+          "description": "FR-04 · Extension rationale: The draft verified identity within one account at a time. It did not compare a second fixture account before and after the update.",
+          "item": [
+            {
+              "name": "Capture original profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-37 | Capture original profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const value = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set(\"A-37-before\", JSON.stringify(snapshot)); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "A-37 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Hồ sơ khách thử nghiệm\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0834567890\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-37 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify another or unchanged profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-37 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-37-before\"))); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-38 | Reject an explicit null phone and preserve the prior profile",
+          "description": "FR-04 · Extension rationale: The phone partitions covered several incorrect JSON types but omitted explicit null and its effect on stored values.",
+          "item": [
+            {
+              "name": "Capture original profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-38 | Capture original profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const value = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set(\"A-38-before\", JSON.stringify(snapshot)); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "A-38 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":null}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-38 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify another or unchanged profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-38 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-38-before\"))); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-39 | Reject a valid-looking phone with a trailing space",
+          "description": "FR-04 · Extension rationale: The draft tested an embedded space. It omitted whitespace at the end, which can be accepted accidentally by normalization or weak validation.",
+          "item": [
+            {
+              "name": "A-39 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0912345678 \"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-39 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-40 | Repeating an identical PUT keeps the same persisted profile",
+          "description": "FR-04; API 2.2 · Extension rationale: The original sequence sent two different bodies. It did not check the observable final profile after a retry of the same request.",
+          "item": [
+            {
+              "name": "Setup | write initial profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Bản cập nhật gửi lại\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"03456789012\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-40 | initial update succeeds\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "A-40 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Bản cập nhật gửi lại\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"03456789012\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-40 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Compare persisted profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-40 | Compare persisted profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const expected = {\"name\":\"Bản cập nhật gửi lại\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"03456789012\"};\n      for (const key of [\"name\",\"shipping_address\",\"phone\"]) pm.expect(actual[key], key).to.eql(expected[key]); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -3275,7 +3671,7 @@
           "description": "FR-09 C1",
           "item": [
             {
-              "name": "Setup | create deletable coupon",
+              "name": "Setup | create temporary coupon",
               "request": {
                 "method": "POST",
                 "header": [
@@ -3305,7 +3701,7 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "pm.test(\"B-33 | create temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.collectionVariables.set(\"deletedFixtureId\", pm.response.json().id); });"
+                      "pm.test(\"B-33 | create temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.collectionVariables.set(\"B-33-coupon-id\", pm.response.json().id); });"
                     ]
                   }
                 }
@@ -3321,7 +3717,7 @@
                     "value": "Bearer {{adminToken}}"
                   }
                 ],
-                "url": "{{baseUrl}}/api/admin/coupons/{{deletedFixtureId}}"
+                "url": "{{baseUrl}}/api/admin/coupons/{{B-33-coupon-id}}"
               },
               "event": [
                 {
@@ -3454,6 +3850,395 @@
                     "exec": [
                       "pm.test(\"B-35 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
                       "pm.test(\"B-35 | calculate documented amounts\", function () { const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(50000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(650000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-36 | Usage exhaustion for one account does not affect a second account",
+          "description": "FR-09 C5 · Extension rationale: The seed-based draft varied usage for one account only. It did not test per-account isolation at the exhausted boundary.",
+          "item": [
+            {
+              "name": "B-36 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-EXHAUSTED\",\"total_amount\":600000,\"user_id\":{{adminId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-36 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
+                      "pm.test(\"B-36 | calculate documented amounts\", function () { const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(100000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(500000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-37 | Reject a coupon whose UTC expiration date is today",
+          "description": "FR-09 C2 · Extension rationale: The draft tested a date years in the past and missed equality at the documented date boundary.",
+          "item": [
+            {
+              "name": "B-37 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-EXPIRES-TODAY\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-37 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-38 | Apply before first use and reject after recording that use",
+          "description": "FR-09 C5 · Extension rationale: The draft seeded separate before and after histories. It did not verify the actual transition on the same account and coupon.",
+          "item": [
+            {
+              "name": "Setup | apply before usage",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-LIVE-USAGE\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-38 | apply before first usage\", function () { pm.expect(pm.response.code).to.be.within(200, 299);const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(100000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(500000); pm.collectionVariables.set(\"verifyCouponId\", result.coupon_id); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Setup | record one coupon use",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/coupon-usage",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"coupon_id\":{{verifyCouponId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-38 | record one use\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-38 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-LIVE-USAGE\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-38 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-39 | Calculate a 12 percent discount on an eligible order",
+          "description": "FR-09; API 5.1 · Extension rationale: Both original percentage tests used SAVE10. A separate rate and amount exercise the general formula instead of a single fixture value.",
+          "item": [
+            {
+              "name": "B-39 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-PERCENT12\",\"total_amount\":125000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-39 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
+                      "pm.test(\"B-39 | calculate documented amounts\", function () { const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(15000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(110000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-40 | A coupon successfully applied before deletion is unavailable afterward",
+          "description": "FR-09 C1; FR-17 · Extension rationale: The deletion case checked only the aftermath. It did not establish that the same code was usable immediately before it was deleted.",
+          "item": [
+            {
+              "name": "Setup | create temporary coupon",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-APPLY-THEN-DELETE\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-40 | create temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.collectionVariables.set(\"B-40-coupon-id\", pm.response.json().id); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Setup | apply before deletion",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-APPLY-THEN-DELETE\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-40 | coupon applies before deletion\", function () { pm.expect(pm.response.code).to.be.within(200, 299);const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(25000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(575000); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Setup | delete coupon",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons/{{B-40-coupon-id}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-40 | remove temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-40 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-APPLY-THEN-DELETE\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-40 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
                     ]
                   }
                 }
@@ -5069,6 +5854,380 @@
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"C-35 | verify persisted coupon records\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.expect(pm.response.json().filter(coupon => coupon.code === \"HW06-C-SCHEMA\")).to.have.lengthOf(1); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-36 | A new zero-minimum fixed coupon is usable on a low-value order",
+          "description": "FR-17; FR-09 C3 · Extension rationale: The zero-minimum case checked only the creation response. It did not check whether a low-value order could actually use the stored configuration.",
+          "item": [
+            {
+              "name": "C-36 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-36\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":0,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-36 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify | apply created coupon",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-36\",\"total_amount\":30000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-36 | created coupon returns expected totals\", function () { pm.expect(pm.response.code).to.be.within(200, 299);const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(25000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(5000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-37 | A newly created percentage coupon uses its configured rate",
+          "description": "FR-17; FR-09 · Extension rationale: The earlier percent creation case stopped at the success response. Only fixed coupons had a downstream amount check following creation.",
+          "item": [
+            {
+              "name": "C-37 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-37\",\"type\":\"percent\",\"discount_value\":12,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-37 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify | apply created coupon",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-37\",\"total_amount\":125000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-37 | created coupon returns expected totals\", function () { pm.expect(pm.response.code).to.be.within(200, 299);const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(15000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(110000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-38 | Reject a null minimum order amount",
+          "description": "FR-17; API 6.4 · Extension rationale: The minimum was tested as omitted, negative and nonnumeric. Explicit null is a different JSON value from omission and can be stored differently.",
+          "item": [
+            {
+              "name": "C-38 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-38\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":null,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-38 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-39 | Reject an all-whitespace coupon code",
+          "description": "FR-17 · Extension rationale: The original draft checked missing, empty and null codes. It omitted an input that contains characters but has no meaningful code.",
+          "item": [
+            {
+              "name": "C-39 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"   \",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-39 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-40 | Recreate a coupon code after its previous record was deleted",
+          "description": "FR-17 · Extension rationale: The draft treated uniqueness as an existing-record check. It omitted the transition from a used code to an available code after deletion.",
+          "item": [
+            {
+              "name": "Setup | create temporary coupon",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-RECREATE\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-40 | create temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.collectionVariables.set(\"C-40-coupon-id\", pm.response.json().id); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Setup | delete coupon",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons/{{C-40-coupon-id}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-40 | remove temporary coupon\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "C-40 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-RECREATE\",\"type\":\"fixed\",\"discount_value\":27000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-40 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify | read coupon list",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/coupons"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-40 | verify persisted coupon records\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.expect(pm.response.json().filter(coupon => coupon.code === \"HW06-RECREATE\")).to.have.lengthOf(1); });"
                     ]
                   }
                 }
