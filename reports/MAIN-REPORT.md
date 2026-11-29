@@ -26,7 +26,7 @@ Successful operations expect a 2xx response and a JSON object. Invalid business 
 
 ## Postman and Newman features used
 
-Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. The run did not use a monitor or mock server.
+Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. A separate collection uses three [CSV iterations](../postman/coupon-boundaries.csv) around the BIGBUY minimum. Newman ran the same parameterized request with each row. The [data-driven run](runs/data/newman.html) independently confirmed a failure at the exact minimum. These iterations are outside the 105-case count. Monitors and mock servers were outside this local run.
 
 ## Findings and evidence
 

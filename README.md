@@ -17,10 +17,11 @@ npm ci
 npm run build:collection
 npm test
 npm run test:ci
+npm run test:data
 HW06_DEMO_FAILURE=1 npm run test:ci
 ```
 
-The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes all 105 cases. The intentional demonstration shows one failing case on the same corrected build. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
+The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes all 105 cases. The intentional demonstration shows one failing case on the same corrected build. The data-driven companion run tests three boundary values using CSV and reproduces one original EShop defect. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
 
 The collection and local environment are in [postman/](postman/). Import both for Postman. Start the pinned demo SUT and apply the [usage fixtures](scripts/seed.py) before using Postman's Collection Runner. Do this in a disposable local clone.
 

@@ -201,6 +201,29 @@ export function makeCollection(mode, demoFailure = false) {
   ]);
 }
 
+export function makeDataCollection() {
+  const boundary = request('Check fixed coupon minimum', 'POST', '/api/apply-coupon', {
+    auth: 'user',
+    body: { code: '{{code}}', total_amount: '{{totalAmount}}', user_id: '{{userId}}' },
+    tests: [
+      'const status = Number(pm.iterationData.get("expectedStatusClass"));',
+      'const text = pm.iterationData.get("scenario");',
+      'pm.test(text + " | status", function () {',
+      '  pm.expect(Math.floor(pm.response.code / 100)).to.eql(status);',
+      '});',
+      'if (status === 2 && pm.response.code >= 200 && pm.response.code < 300) {',
+      '  pm.test(text + " | amounts", function () {',
+      '    const body = pm.response.json();',
+      '    pm.expect(body.discount_amount).to.eql(Number(pm.iterationData.get("discountAmount")));',
+      '    pm.expect(body.final_amount).to.eql(Number(pm.iterationData.get("finalAmount")));',
+      '  });',
+      '}',
+    ],
+  });
+  boundary.request.body.raw = boundary.request.body.raw.replace('"{{totalAmount}}"', '{{totalAmount}}');
+  return collection('HW06 | Data-driven coupon boundaries', [login('user'), boundary]);
+}
+
 export const environment = {
   name: 'EShop isolated local demo',
   values: Object.entries({
@@ -215,6 +238,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [filename, content] of Object.entries({
     'pool4.postman_collection.json': makeCollection('full'),
     'local.postman_environment.json': environment,
+    'coupon-boundaries.postman_collection.json': makeDataCollection(),
   })) {
     fs.writeFileSync(path.join(postman, filename), JSON.stringify(content, null, 2) + '\n');
   }

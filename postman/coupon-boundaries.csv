@@ -1,0 +1,4 @@
+scenario,code,totalAmount,expectedStatusClass,discountAmount,finalAmount
+One dong below,BIGBUY,499999,4,,
+Exactly at minimum,BIGBUY,500000,2,50000,450000
+One dong above,BIGBUY,500001,2,50000,450001

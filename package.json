@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node scripts/run.mjs full",
     "test:ci": "node scripts/run.mjs ci",
-    "build:collection": "node scripts/build-collection.mjs"
+    "build:collection": "node scripts/build-collection.mjs",
+    "test:data": "node scripts/run.mjs data"
   },
   "keywords": [],
   "author": "",

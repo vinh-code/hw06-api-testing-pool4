@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "HW06 | Data-driven coupon boundaries",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"studentId\");",
+          "if (!studentId) throw new Error(\"Set studentId in the run environment\");",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: studentId });",
+          "console.info(\"Pre-request script:\", pm.request.method, pm.variables.replaceIn(pm.request.url.toString()), \"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup | user session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{userEmail}}\",\"password\":\"{{userPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fixture login succeeds with a nonempty token\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.expect(pm.response.json().token).to.be.a(\"string\").and.not.empty; });",
+              "if (pm.response.code === 200) {",
+              "  pm.collectionVariables.set(\"userToken\", pm.response.json().token);",
+              "  pm.collectionVariables.set(\"userId\", pm.response.json().user.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check fixed coupon minimum",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/apply-coupon",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"{{code}}\",\"total_amount\":{{totalAmount}},\"user_id\":{{userId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const status = Number(pm.iterationData.get(\"expectedStatusClass\"));",
+              "const text = pm.iterationData.get(\"scenario\");",
+              "pm.test(text + \" | status\", function () {",
+              "  pm.expect(Math.floor(pm.response.code / 100)).to.eql(status);",
+              "});",
+              "if (status === 2 && pm.response.code >= 200 && pm.response.code < 300) {",
+              "  pm.test(text + \" | amounts\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.discount_amount).to.eql(Number(pm.iterationData.get(\"discountAmount\")));",
+              "    pm.expect(body.final_amount).to.eql(Number(pm.iterationData.get(\"finalAmount\")));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "data",
+  "build": "original EShop",
+  "base": "http://127.0.0.1:3000",
+  "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "studentId": "23120202",
+  "ranAt": "2026-11-29T05:47:26.148Z",
+  "cases": [],
+  "iterations": 3,
+  "requests": 6,
+  "assertions": 7,
+  "engineFailures": 1,
+  "fixtureFailures": []
+}

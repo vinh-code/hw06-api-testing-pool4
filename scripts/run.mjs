@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import newman from 'newman';
-import { environment, makeCollection, readCases, root } from './build-collection.mjs';
+import { environment, makeCollection, makeDataCollection, readCases, root } from './build-collection.mjs';
 
 const revision = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
 const upstream = 'https://github.com/ttbhanh/eshop-sut.git';
 const mode = process.argv[2] ?? 'full';
-if (!['full', 'ci'].includes(mode)) throw new Error('Use full or ci');
+if (!['full', 'ci', 'data'].includes(mode)) throw new Error('Use full, ci or data');
 const work = path.join(root, '.work', 'sut');
 const sourceBackend = path.join(work, 'backend');
 const output = path.resolve(process.env.HW06_OUTPUT ?? path.join(root, 'raw-results', mode));
@@ -66,13 +66,14 @@ try {
   if (process.env.HW06_STUDENT_ID) {
     runEnvironment.values.find((entry) => entry.key === 'studentId').value = process.env.HW06_STUDENT_ID;
   }
-  const summaries = new Map(readCases()
+  const summaries = new Map((mode === "data" ? [] : readCases())
     .map((item) => [item.id, { id: item.id, pool: item.pool, title: item.title, endpoint: item.endpoint, assertions: [], observed: {} }]));
   const fixtureFailures = [];
   const consoleProof = [];
   const summary = await new Promise((resolve, reject) => {
     const runner = newman.run({
-      collection: makeCollection(mode, mode === 'ci' && process.env.HW06_DEMO_FAILURE === '1'),
+      collection: mode === 'data' ? makeDataCollection() : makeCollection(mode, mode === 'ci' && process.env.HW06_DEMO_FAILURE === '1'),
+      iterationData: mode === 'data' ? path.join(root, 'postman', 'coupon-boundaries.csv') : undefined,
       environment: runEnvironment,
       reporters: ['cli', 'htmlextra'],
       reporter: {
@@ -112,7 +113,7 @@ try {
           .slice(0, 300);
       }
       if (match) summaries.get(match[1]).assertions.push(assertion);
-      else if (error) fixtureFailures.push(assertion);
+      else if (error && args.assertion.startsWith("Fixture ")) fixtureFailures.push(assertion);
     });
   });
   const cases = [...summaries.values()].map((item) => ({
@@ -121,6 +122,7 @@ try {
   const result = {
     mode, build: mode === 'ci' ? 'CI reference patch' : 'original EShop', base, revision, studentId: runEnvironment.values.find((entry) => entry.key === 'studentId').value,
     ranAt: new Date().toISOString(), cases,
+    iterations: summary.run.stats.iterations.total,
     requests: summary.run.stats.requests.total,
     assertions: summary.run.stats.assertions.total,
     engineFailures: summary.run.failures.length,
@@ -137,7 +139,10 @@ try {
     if (line) console.log(line);
   }
   const failed = cases.filter((item) => !item.pass).length;
-  console.log(`HW06 | ${mode} | ${cases.length - failed}/${cases.length} cases passing | ${result.requests} requests | ${result.assertions} assertions`);
+  const line = mode === 'data'
+    ? `${result.iterations} CSV iterations | ${result.engineFailures} assertion failure(s)`
+    : `${cases.length - failed}/${cases.length} cases passing`;
+  console.log(`HW06 | ${mode} | ${line} | ${result.requests} requests | ${result.assertions} assertions`);
   if (failed || result.engineFailures || fixtureFailures.length) process.exitCode = 1;
 } finally {
   if (server.exitCode === null) {
