@@ -10,4 +10,6 @@
 
 **Cases** A-04, A-05, A-06, A-07, A-08, A-38, A-39
 
+[Published GitHub Issue](https://github.com/vinh-code/hw06-api-testing-pool4/issues/1)
+
 ![Newman execution evidence](../../evidence/BUG-01.png)

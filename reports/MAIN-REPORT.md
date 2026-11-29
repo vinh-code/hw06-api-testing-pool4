@@ -14,9 +14,9 @@
 
 ## Specification and test process
 
-1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. Additional authorization cases remain open for the student's review.
+1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. A [defensive source review](SECURITY-REVIEW.md) records five student-selected security checks and their corresponding access-control findings, separately from the 120 Newman verdicts.
 2. Generate focused case drafts by operation. Pool A covers phone partitions, profile fields and persistence. Pool B exercises four coupon conditions and covers arithmetic, threshold boundaries, recorded usage, active state and response amounts. Pool C covers coupon field partitions, uniqueness, authorization handling and create-to-apply behavior.
-3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The student confirmed reviewing the baseline suite. The 15 [AI-assisted extensions](EXTENSIONS.md) address gaps in the initial drafts, with the missing coverage recorded for each case. They are available for review. The independent student-authorship requirement remains open.
+3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The student confirmed reviewing the baseline suite. The 15 [AI-assisted extensions](EXTENSIONS.md) address gaps in the initial drafts, with the missing coverage recorded for each case. Their provenance is recorded in the AI Audit. The written assignment describes independent authorship for this portion.
 4. Run the reviewed AI cases against an isolated copy of EShop. Setup obtains separate seeded user and admin sessions. Each run resets the demo database and inserts controlled usage histories for applicable tests. The collection-level pre-request script upserts `X-Student-Id` and logs the observed header before every request.
 5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 156 requests and 169 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
 
@@ -38,8 +38,14 @@ Full run [HTML](runs/full/newman.html), [summary](runs/full/summary.json), and [
 
 ## CI/CD and deliverables
 
-See the [CI/CD report](CI-CD.md) for the two local runs of the CI runner, the corrected reference build and the original EShop contract results. [Test cases and summary workbook](TEST-CASES.xlsx) includes the case matrix, AI review status, expected and observed behavior and per-pool counts.
+See the [CI/CD report](CI-CD.md) for the two GitHub Actions runs on the corrected reference build and the original EShop contract results. [Test cases and summary workbook](TEST-CASES.xlsx) includes the case matrix, AI review status, expected and observed behavior and per-pool counts. [Public GitHub repository](https://github.com/vinh-code/hw06-api-testing-pool4) · [Published GitHub Issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues).
+
+## API test generator design
+
+The diagram and [pseudocode](../design/generator-pseudocode.md) describe the proposed specification-driven design. Codex prepared both artifacts. [Editable Mermaid source](../design/api-test-generator.mmd).
+
+![EShop API test generator workflow](../design/api-test-generator.png)
 
 ## Appendix — AI Audit
 
-The companion [AI Audit](AI-AUDIT.md) records the user prompts, dates, AI responses, and generated artifacts. [AI Critique draft](AI-CRITIQUE-DRAFT.md) is available for the student's review. [Generator pseudocode](../design/generator-pseudocode.md) is a draft for the student's design.
+The companion [AI Audit](AI-AUDIT.md) records the user prompts, dates, AI responses, and generated artifacts. [AI Critique](AI-CRITIQUE.md) records concrete examples from the draft review and execution.

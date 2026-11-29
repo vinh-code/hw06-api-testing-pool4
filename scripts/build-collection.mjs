@@ -21,7 +21,7 @@ export function readCases() {
       if (!review) throw new Error('Missing review for ' + draft.id);
       return { ...draft, ...review.correction, review };
     });
-    for (const draft of [...drafts, ...load('extensions')]) {
+    for (const draft of [...drafts, ...load('extensions'), ...load('student')]) {
       const item = { ...draft, pool, endpoint: endpoints[pool] };
       item.body = { ...defaults[pool], ...item.patch };
       if (pool === 'C' && !Object.hasOwn(item.patch, 'code')) item.body.code = 'HW06-' + item.id;
@@ -61,7 +61,7 @@ function request(name, method, route, { auth, body, wire, tests, description }) 
   return { name, request: definition, event: [event('test', tests ?? [])] };
 }
 
-function login(role) {
+function login(role, { prepareBadSignature = false } = {}) {
   return request('Setup | ' + role + ' session', 'POST', '/api/login', {
     body: { email: '{{' + role + 'Email}}', password: '{{' + role + 'Password}}' },
     tests: [
@@ -69,6 +69,12 @@ function login(role) {
       'if (pm.response.code === 200) {',
       `  pm.collectionVariables.set("${role}Token", pm.response.json().token);`,
       `  pm.collectionVariables.set("${role}Id", pm.response.json().user.id);`,
+      ...(prepareBadSignature ? [
+        '  const parts = pm.response.json().token.split(".");',
+        '  const signature = parts[2];',
+        '  parts[2] = (signature[0] === "A" ? "B" : "A") + signature.slice(1);',
+        '  pm.collectionVariables.set("badSignatureToken", parts.join("."));',
+      ] : []),
       '}',
     ],
   });
@@ -87,10 +93,17 @@ function readProfile(item, auth, name, check) {
 }
 
 function setup(item, auth) {
-  if (item.before === 'profileSnapshot') {
-    return [readProfile(item, item.snapshotAuth ?? auth, 'Capture original profile fields',
+  if (item.before === 'profileSnapshot' || item.before === 'validProfileSnapshot') {
+    const requests = [];
+    if (item.before === 'validProfileSnapshot') {
+      requests.push(request('Setup | reset profile to valid fields', 'PUT', '/api/users/me', {
+        auth, body: defaults.A, tests: [test(item.id + ' | restore valid profile fixture', success)],
+      }));
+    }
+    requests.push(readProfile(item, item.snapshotAuth ?? auth, 'Capture original profile fields',
       `const value = pm.response.json(); const fields = ${js(profileFields)};
-      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set("${item.id}-before", JSON.stringify(snapshot));`)];
+      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set("${item.id}-before", JSON.stringify(snapshot));`));
+    return requests;
   }
   if (item.before === 'profileUpdate' || item.before === 'profileRepeat') {
     return [request('Setup | write initial profile', 'PUT', '/api/users/me', {
@@ -116,6 +129,12 @@ function setup(item, auth) {
       tests: [test(item.id + ' | coupon applies before deletion', success + amountCheck([25000, 575000]))],
     });
     return [create, preview, remove];
+  }
+  if (item.before === 'repeatPreview') {
+    return [request('Setup | first coupon preview', 'POST', '/api/apply-coupon', {
+      auth, body: item.body,
+      tests: [test(item.id + ' | first preview succeeds', 'pm.response.to.have.status(200); ' + amountCheck(item.amounts))],
+    })];
   }
   if (item.before === 'recordUsage') {
     return [
@@ -151,6 +170,30 @@ function verification(item, auth) {
       `const actual = pm.response.json(); const fields = ${js(profileFields)};
       pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get("${item.id}-before")));`)];
   }
+  if (item.verify === 'profileSchema') {
+    return [readProfile(item, auth, 'Read back the profile schema',
+      `pm.response.to.have.status(200);
+      const profile = pm.response.json();
+      pm.expect(Number.isInteger(profile.id), "id is integral").to.equal(true);
+      pm.expect(profile.id).to.eql(pm.collectionVariables.get("userId"));
+      for (const field of ["email", "name", "phone", "shipping_address", "role"]) {
+        pm.expect(profile[field], field).to.be.a("string");
+      }`)];
+  }
+  if (item.verify === 'couponRecord') {
+    return [request('Verify | read the created coupon fields', 'GET', '/api/coupons', {
+      auth: 'admin',
+      tests: [test(item.id + ' | correct coupon fields persisted',
+        `pm.response.to.have.status(200);
+        const expected = ${js(item.body)};
+        const matched = pm.response.json().filter(coupon => coupon.code === expected.code);
+        pm.expect(matched).to.have.lengthOf(1);
+        const record = matched[0];
+        pm.expect(record.id).to.eql(pm.collectionVariables.get("createdCouponId"));
+        pm.expect(record.is_active).to.eql(1);
+        for (const field of Object.keys(expected)) pm.expect(record[field], field).to.eql(expected[field]);`)],
+    })];
+  }
   const profileIdentity = {
     email: 'pm.expect(pm.response.json().email).to.eql(pm.environment.get("userEmail"));',
     role: 'pm.expect(pm.response.json().role).to.eql("user");',
@@ -184,8 +227,24 @@ function caseFolder(item, demoFailure = false) {
     tests.push(test(item.id + ' | request rejected', item.expect === 'deny' ? deny : reject));
   } else {
     const expected = demoFailure && item.id === 'B-02' ? [50001, 550000] : item.amounts;
-    tests.push(test(item.id + ' | HTTP success and JSON response', success + responseObject));
+    const statusCheck = item.status ? `pm.response.to.have.status(${item.status});` : success;
+    tests.push(test(item.id + ' | HTTP success and JSON response', statusCheck + responseObject));
     if (item.expect === 'discount') tests.push(test(item.id + ' | calculate documented amounts', amountCheck(expected)));
+    if (item.couponSchema) {
+      tests.push(test(item.id + ' | check coupon response fields',
+        `const coupon = pm.response.json();
+        pm.expect(coupon.success).to.eql(true);
+        pm.expect(Number.isInteger(coupon.coupon_id) && coupon.coupon_id > 0).to.eql(true);
+        pm.expect(coupon.message).to.be.a("string").and.not.empty;
+        pm.expect(coupon.discount_amount + coupon.final_amount).to.eql(${item.body.total_amount});`));
+    }
+    if (item.verify === 'couponRecord') {
+      tests.push(test(item.id + ' | check creation response fields',
+        `const coupon = pm.response.json();
+        pm.expect(Number.isInteger(coupon.id) && coupon.id > 0).to.eql(true);
+        pm.expect(coupon.message).to.be.a("string").and.not.empty;
+        pm.collectionVariables.set("createdCouponId", coupon.id);`));
+    }
   }
   return {
     name: item.id + ' | ' + item.title,
@@ -218,7 +277,7 @@ export function makeCollection(mode, demoFailure = false) {
       .map((item) => caseFolder(item, demoFailure)),
   }));
   return collection(mode === 'ci' ? 'HW06 | Full contract on CI reference build' : 'HW06 | Pool 4 contract tests', [
-    { name: 'Session setup', item: [login('user'), login('admin')] },
+    { name: 'Session setup', item: [login('user', { prepareBadSignature: true }), login('admin')] },
     ...groups,
   ]);
 }

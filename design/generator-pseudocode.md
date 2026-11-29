@@ -1,6 +1,6 @@
 # API test-generator pseudocode
 
-Design draft for the specification-driven generator required at Bloom-AI G9.5.
+Design prepared with Codex for the specification-driven generator required at Bloom-AI G9.5.
 
 ```text
 INPUT API specification, EShop requirements, selected operations, sample fixtures
@@ -17,5 +17,9 @@ FOR each operation
     REVIEW each case and record its VALID, INVALID, or INCOMPLETE decision
     APPLY corrections and accept independently authored student cases
     EXPORT approved cases and fixture references for Postman/Newman
-RETURN case matrix, audit trail, and runnable collection
+RUN Newman against an isolated copy of EShop with fixture records
+GROUP matching failures by violated requirement and observed behavior
+RETURN case matrix, audit trail, runnable collection, and evidence links
 ```
+
+[Mermaid source](api-test-generator.mmd) · [Rendered diagram](api-test-generator.png)

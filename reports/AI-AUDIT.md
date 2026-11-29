@@ -142,7 +142,7 @@ Thứ tự này ưu tiên **độ rõ của kết quả mong đợi, khả năng
 - [A draft cases](../cases/raw/A.json), [B draft cases](../cases/raw/B.json), [C draft cases](../cases/raw/C.json). These are the actual intermediate outputs stored in Git.
 - [A audit decisions](../cases/audit/A.json), [B audit decisions](../cases/audit/B.json), [C audit decisions](../cases/audit/C.json). Codex reviewed case titles, requirement links, preconditions and observable outcomes. The workbook keeps a separate student decision column.
 - [Runnable collection](../postman/pool4.postman_collection.json), [runner](../scripts/run.mjs), [Newman report](runs/full/newman.html), [case summary](runs/full/summary.json), [main report](MAIN-REPORT.md) and [bug report](BUG-REPORT.md). Execution artifacts come from observed requests and assertions.
-- [Generator pseudocode draft](../design/generator-pseudocode.md), [AI Critique draft](AI-CRITIQUE-DRAFT.md) and [student extension worksheets](../review/).
+- [Generator pseudocode draft](../design/generator-pseudocode.md), [AI Critique draft](AI-CRITIQUE.md) and [student extension worksheets](../review/).
 
 **Generation sequence** Confirm the three operation contracts. Derive parameter partitions and state conditions for each operation. Add expected outcomes and independent fixture needs. Review cases against the source before implementing assertion scripts. Record unresolved interpretations as assumptions. This describes the assistant’s actual work sequence. It is not a transcript of additional user prompts.
 
@@ -162,3 +162,27 @@ The student reported reviewing the baseline suite. Codex added five executable c
 - [Pool B extensions](../cases/extensions/B.json)
 - [Pool C extensions](../cases/extensions/C.json)
 - [Updated 120-case Newman run](runs/full/newman.html)
+
+## Interaction 7 — 2026-11-29 12:58:13
+
+**Prompt excerpt**
+
+> 5 case đó bạn tự thiết kế d ùm tôi sơ đồ bạn thiết kế và vẽ giúp tôi luôn đi, công khai repo bạn công khai giúp tôi luôn, minh chứng bạn lmàm dùng luôn làm hết giúp tôi đi
+
+**Output**
+
+The student reported that the lecturer allowed broad AI assistance in class. The text of the written assignment asks for independently authored extensions and a student-drawn design. The 15 extensions, diagram, pseudocode, critique and proposed self-assessment in this package are disclosed as AI-assisted. The student's stated review of the initial suite is recorded separately. Codex published the repository and five issues with permission, verified two GitHub Actions runs, downloaded their artifacts, and captured screenshots from the hosted run pages.
+
+- [Diagram and design assets](../design/)
+- [Public repository and published issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues)
+- [GitHub Actions evidence](CI-CD.md)
+
+## Interaction 8 — 2026-11-29 13:31:08
+
+**Prompt summary**
+
+The student selected five checks covering profile role preservation, missing and invalid coupon authentication, per-account coupon usage limits and the admin create permission.
+
+**Output**
+
+Codex checked the selections against the written requirements and pinned source and documented the expected controls. The records credit the student for selecting these checks. The selections were documented as source review and do not add Newman verdicts. [Security review](SECURITY-REVIEW.md)

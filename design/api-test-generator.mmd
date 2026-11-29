@@ -1,0 +1,39 @@
+---
+title: EShop API test generator
+config:
+  theme: base
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: '16px'
+    lineColor: '#52677b'
+    textColor: '#132638'
+---
+flowchart LR
+    subgraph PLAN["01 · Plan coverage"]
+        direction TB
+        SPEC["API specification and FR/SEC rules<br/>Selected routes and fixture catalogue"]:::data
+        LINK["Map method, route, parameters<br/>and response fields to requirements"]:::process
+        CASES["Plan partitions, state changes,<br/>access checks and schema checks"]:::process
+        SPEC --> LINK --> CASES
+    end
+    subgraph AUDIT["02 · Generate and review"]
+        direction TB
+        DRAFT["Draft cases with preconditions,<br/>expected results and source IDs"]:::process
+        CHECK["Check structure, assumptions<br/>and duplicate cases"]:::process
+        REVIEW{"Review decision"}:::review
+        FIX["Correct cases and log reasons"]:::review
+        DRAFT --> CHECK --> REVIEW
+        REVIEW -->|Invalid or incomplete| FIX
+        FIX --> CHECK
+    end
+    subgraph RUN["03 · Export and execute"]
+        direction TB
+        EXPORT["Export approved cases,<br/>audit trail and collection"]:::data
+        NEWMAN["Run Newman against<br/>isolated EShop fixtures"]:::process
+        REPORT["Produce results, screenshots<br/>and verified bug reports"]:::data
+        EXPORT --> NEWMAN --> REPORT
+    end
+    PLAN --> AUDIT -->|Valid| RUN
+    classDef data fill:#e5f0f8,stroke:#376283,color:#132638;
+    classDef process fill:#f0f5f9,stroke:#52677b,color:#132638;
+    classDef review fill:#fff0d9,stroke:#9c631a,color:#2d2114;

@@ -53,6 +53,10 @@
                   "if (pm.response.code === 200) {",
                   "  pm.collectionVariables.set(\"userToken\", pm.response.json().token);",
                   "  pm.collectionVariables.set(\"userId\", pm.response.json().user.id);",
+                  "  const parts = pm.response.json().token.split(\".\");",
+                  "  const signature = parts[2];",
+                  "  parts[2] = (signature[0] === \"A\" ? \"B\" : \"A\") + signature.slice(1);",
+                  "  pm.collectionVariables.set(\"badSignatureToken\", parts.join(\".\"));",
                   "}"
                 ]
               }
@@ -2274,6 +2278,372 @@
               ]
             }
           ]
+        },
+        {
+          "name": "A-H02 | Reject an explicit null name without changing the profile",
+          "description": "FR-04; API 2.2 · Extension rationale: The first draft covered several incorrect name types and omitted explicit null.",
+          "item": [
+            {
+              "name": "Setup | reset profile to valid fields",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0912345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H02 | restore valid profile fixture\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Capture original profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H02 | Capture original profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const value = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set(\"A-H02-before\", JSON.stringify(snapshot)); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "A-H02 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":null,\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0912345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H02 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify another or unchanged profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H02 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-H02-before\"))); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-H03 | Reject an explicit null shipping address without changing the profile",
+          "description": "FR-04; API 2.2 · Extension rationale: The first draft covered several incorrect address types and omitted explicit null.",
+          "item": [
+            {
+              "name": "Setup | reset profile to valid fields",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0912345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H03 | restore valid profile fixture\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Capture original profile fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H03 | Capture original profile fields\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const value = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      const snapshot = fields.map(key => value[key]); pm.collectionVariables.set(\"A-H03-before\", JSON.stringify(snapshot)); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "A-H03 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":null,\"phone\":\"0912345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H03 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify another or unchanged profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H03 | Verify another or unchanged profile\", function () { pm.expect(pm.response.code).to.be.within(200, 299); const actual = pm.response.json(); const fields = [\"name\",\"shipping_address\",\"phone\"];\n      pm.expect(fields.map(key => actual[key])).to.eql(JSON.parse(pm.collectionVariables.get(\"A-H03-before\"))); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-H04 | Reject a structurally valid token with an invalid signature",
+          "description": "SEC-02 · Extension rationale: A-29 covers malformed token syntax. This checks signature verification on a three-part token.",
+          "item": [
+            {
+              "name": "A-H04 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{badSignatureToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Phạm Văn An\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0912345678\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H04 | request rejected\", function () { pm.expect(pm.response.code).to.be.oneOf([401, 403]); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "A-H05 | Read back profile types and keep the original account ID",
+          "description": "FR-04; API 2.2 · Extension rationale: The original read-back checks exercised the submitted values and individual fields without checking all the listed types together.",
+          "item": [
+            {
+              "name": "A-H05 | target",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Hồ sơ kiểm tra schema\",\"shipping_address\":\"20 Lê Lợi, TP.HCM\",\"phone\":\"0887654321\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H05 | HTTP success and JSON response\", function () { pm.expect(pm.response.code).to.be.within(200, 299);pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Read back the profile schema",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/users/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"A-H05 | Read back the profile schema\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.response.to.have.status(200);\n      const profile = pm.response.json();\n      pm.expect(Number.isInteger(profile.id), \"id is integral\").to.equal(true);\n      pm.expect(profile.id).to.eql(pm.collectionVariables.get(\"userId\"));\n      for (const field of [\"email\", \"name\", \"phone\", \"shipping_address\", \"role\"]) {\n        pm.expect(profile[field], field).to.be.a(\"string\");\n      } });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4239,6 +4609,132 @@
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"B-40 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-H04 | Validate the complete successful coupon envelope",
+          "description": "FR-09; API 5.1 and documented implementation fields · Extension rationale: B-35 checks the two monetary fields. This also checks the success flag, coupon ID, message and amount conservation.",
+          "item": [
+            {
+              "name": "B-H04 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"BIGBUY\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-H04 | HTTP success and JSON response\", function () { pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
+                      "pm.test(\"B-H04 | calculate documented amounts\", function () { const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(50000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(550000); });",
+                      "pm.test(\"B-H04 | check coupon response fields\", function () { const coupon = pm.response.json();\n        pm.expect(coupon.success).to.eql(true);\n        pm.expect(Number.isInteger(coupon.coupon_id) && coupon.coupon_id > 0).to.eql(true);\n        pm.expect(coupon.message).to.be.a(\"string\").and.not.empty;\n        pm.expect(coupon.discount_amount + coupon.final_amount).to.eql(600000); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B-H05 | Preview the same unused coupon twice without spending its usage",
+          "description": "FR-09 C5 · Extension rationale: The previous draft checks pre-recorded use. It does not repeat preview on the same unused fixture.",
+          "item": [
+            {
+              "name": "Setup | first coupon preview",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"BIGBUY\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-H05 | first preview succeeds\", function () { pm.response.to.have.status(200); const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(50000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(550000); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-H05 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/apply-coupon",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"BIGBUY\",\"total_amount\":600000,\"user_id\":{{userId}}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"B-H05 | HTTP success and JSON response\", function () { pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
+                      "pm.test(\"B-H05 | calculate documented amounts\", function () { const result = pm.response.json(); pm.expect(result.discount_amount).to.be.a(\"number\").and.eql(50000); pm.expect(result.final_amount).to.be.a(\"number\").and.eql(550000); });"
                     ]
                   }
                 }
@@ -6228,6 +6724,203 @@
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"C-40 | verify persisted coupon records\", function () { pm.expect(pm.response.code).to.be.within(200, 299); pm.expect(pm.response.json().filter(coupon => coupon.code === \"HW06-RECREATE\")).to.have.lengthOf(1); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-H02 | Reject a fractional per-user usage limit",
+          "description": "FR-17 · Extension rationale: The earlier partitions covered zero, negative, missing and string values. They omitted a non-integer number.",
+          "item": [
+            {
+              "name": "C-H02 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-H02\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1.5}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-H02 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-H03 | Reject a well-formed date string that is not a calendar date",
+          "description": "FR-17; API 6.4 · Extension rationale: C-31 checks a malformed string. This exercises calendar validity after the date pattern passes.",
+          "item": [
+            {
+              "name": "C-H03 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-H03\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2025-02-30\",\"max_uses_per_user\":2}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-H03 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-H04 | Reject an explicit null per-user usage limit",
+          "description": "FR-17 · Extension rationale: C-27 omits the field. Sending explicit null exercises a distinct input partition.",
+          "item": [
+            {
+              "name": "C-H04 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-C-H04\",\"type\":\"fixed\",\"discount_value\":25000,\"min_order_amount\":100000,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":null}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-H04 | request rejected\", function () { pm.expect(pm.response.code).to.be.within(400, 499); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "C-H05 | Read back every field of a newly created coupon",
+          "description": "FR-17; API 6.4 · Extension rationale: C-01 and C-35 do not compare all six create fields against the stored coupon or validate its activation flag.",
+          "item": [
+            {
+              "name": "C-H05 | target",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/admin/coupons",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"code\":\"HW06-H-READBACK\",\"type\":\"percent\",\"discount_value\":17,\"min_order_amount\":123000,\"expired_at\":\"2099-06-30\",\"max_uses_per_user\":3}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-H05 | HTTP success and JSON response\", function () { pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an(\"object\"); });",
+                      "pm.test(\"C-H05 | check creation response fields\", function () { const coupon = pm.response.json();\n        pm.expect(Number.isInteger(coupon.id) && coupon.id > 0).to.eql(true);\n        pm.expect(coupon.message).to.be.a(\"string\").and.not.empty;\n        pm.collectionVariables.set(\"createdCouponId\", coupon.id); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Verify | read the created coupon fields",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/coupons"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"C-H05 | correct coupon fields persisted\", function () { pm.response.to.have.status(200);\n        const expected = {\"code\":\"HW06-H-READBACK\",\"type\":\"percent\",\"discount_value\":17,\"min_order_amount\":123000,\"expired_at\":\"2099-06-30\",\"max_uses_per_user\":3};\n        const matched = pm.response.json().filter(coupon => coupon.code === expected.code);\n        pm.expect(matched).to.have.lengthOf(1);\n        const record = matched[0];\n        pm.expect(record.id).to.eql(pm.collectionVariables.get(\"createdCouponId\"));\n        pm.expect(record.is_active).to.eql(1);\n        for (const field of Object.keys(expected)) pm.expect(record[field], field).to.eql(expected[field]); });"
                     ]
                   }
                 }
