@@ -1,0 +1,69 @@
+[
+  {
+    "id": "C-36",
+    "title": "A new zero-minimum fixed coupon is usable on a low-value order",
+    "basis": "FR-17; FR-09 C3",
+    "expect": "created",
+    "patch": {
+      "min_order_amount": 0
+    },
+    "whyMissed": "The zero-minimum case checked only the creation response. It did not check whether a low-value order could actually use the stored configuration.",
+    "verify": "created",
+    "applyTotal": 30000,
+    "applyAmounts": [
+      25000,
+      5000
+    ]
+  },
+  {
+    "id": "C-37",
+    "title": "A newly created percentage coupon uses its configured rate",
+    "basis": "FR-17; FR-09",
+    "expect": "created",
+    "patch": {
+      "type": "percent",
+      "discount_value": 12,
+      "min_order_amount": 100000
+    },
+    "whyMissed": "The earlier percent creation case stopped at the success response. Only fixed coupons had a downstream amount check following creation.",
+    "verify": "created",
+    "applyTotal": 125000,
+    "applyAmounts": [
+      15000,
+      110000
+    ]
+  },
+  {
+    "id": "C-38",
+    "title": "Reject a null minimum order amount",
+    "basis": "FR-17; API 6.4",
+    "expect": "reject",
+    "patch": {
+      "min_order_amount": null
+    },
+    "whyMissed": "The minimum was tested as omitted, negative and nonnumeric. Explicit null is a different JSON value from omission and can be stored differently."
+  },
+  {
+    "id": "C-39",
+    "title": "Reject an all-whitespace coupon code",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "code": "   "
+    },
+    "whyMissed": "The original draft checked missing, empty and null codes. It omitted an input that contains characters but has no meaningful code."
+  },
+  {
+    "id": "C-40",
+    "title": "Recreate a coupon code after its previous record was deleted",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "code": "HW06-RECREATE",
+      "discount_value": 27000
+    },
+    "whyMissed": "The draft treated uniqueness as an existing-record check. It omitted the transition from a used code to an available code after deletion.",
+    "before": "recreateCoupon",
+    "verify": "listed"
+  }
+]
