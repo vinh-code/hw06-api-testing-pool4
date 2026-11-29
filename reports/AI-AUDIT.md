@@ -147,3 +147,18 @@ Thứ tự này ưu tiên **độ rõ của kết quả mong đợi, khả năng
 **Generation sequence** Confirm the three operation contracts. Derive parameter partitions and state conditions for each operation. Add expected outcomes and independent fixture needs. Review cases against the source before implementing assertion scripts. Record unresolved interpretations as assumptions. This describes the assistant’s actual work sequence. It is not a transcript of additional user prompts.
 
 **Student record** Add any subsequent AI turns and record your independent review decisions and authored extensions before submission.
+
+## Interaction 6 — 2026-11-29 12:50:14
+
+**Prompt**
+
+> ok tiếp tục giúp tôi, tôi duyệt rồi, bạn bổ sung 5 case cho mỗi API giúp tôi
+
+**Output**
+
+The student reported reviewing the baseline suite. Codex added five executable cases to each pool. The case files and [extensions report](EXTENSIONS.md) state which gap each addition addresses. All 15 additions were executed on the original SUT and the CI reference build. The original SUT returned nine passes and six failures for these additions. The case source is recorded as AI-assisted in the workbook.
+
+- [Pool A extensions](../cases/extensions/A.json)
+- [Pool B extensions](../cases/extensions/B.json)
+- [Pool C extensions](../cases/extensions/C.json)
+- [Updated 120-case Newman run](runs/full/newman.html)

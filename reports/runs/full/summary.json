@@ -4,7 +4,7 @@
   "base": "http://127.0.0.1:3000",
   "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "studentId": "23120202",
-  "ranAt": "2026-11-29T05:45:13.752Z",
+  "ranAt": "2026-11-29T05:51:54.555Z",
   "cases": [
     {
       "id": "A-01",
@@ -77,7 +77,7 @@
           "detail": "expected 200 to be within 400..499"
         },
         {
-          "label": "A-04 | Verify rejected request had no side effect",
+          "label": "A-04 | Verify another or unchanged profile",
           "pass": false,
           "detail": "expected [ 'Phạm Văn An', …(2) ] to deeply equal [ 'Phạm Văn An', …(2) ]"
         }
@@ -122,7 +122,7 @@
           "detail": "expected 200 to be within 400..499"
         },
         {
-          "label": "A-06 | Verify rejected request had no side effect",
+          "label": "A-06 | Verify another or unchanged profile",
           "pass": false,
           "detail": "expected [ 'Phạm Văn An', …(2) ] to deeply equal [ 'Phạm Văn An', …(2) ]"
         }
@@ -657,6 +657,122 @@
         },
         {
           "label": "A-35 | Verify unchanged account identity",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-36",
+      "pool": "A",
+      "title": "Round-trip a leading-zero phone as a string",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-36 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-36 | Compare persisted profile fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-37",
+      "pool": "A",
+      "title": "Updating a regular profile leaves the admin profile unchanged",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-37 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-37 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-37 | Verify another or unchanged profile",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-38",
+      "pool": "A",
+      "title": "Reject an explicit null phone and preserve the prior profile",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-38 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-38 | request rejected",
+          "pass": false,
+          "detail": "expected 200 to be within 400..499"
+        },
+        {
+          "label": "A-38 | Verify another or unchanged profile",
+          "pass": false,
+          "detail": "expected [ 'Phạm Văn An', …(2) ] to deeply equal [ 'Hồ sơ khách thử nghiệm', …(2) ]"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": false
+    },
+    {
+      "id": "A-39",
+      "pool": "A",
+      "title": "Reject a valid-looking phone with a trailing space",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-39 | request rejected",
+          "pass": false,
+          "detail": "expected 200 to be within 400..499"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": false
+    },
+    {
+      "id": "A-40",
+      "pool": "A",
+      "title": "Repeating an identical PUT keeps the same persisted profile",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-40 | initial update succeeds",
+          "pass": true
+        },
+        {
+          "label": "A-40 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-40 | Compare persisted profile fields",
           "pass": true
         }
       ],
@@ -1341,6 +1457,124 @@
       "pass": true
     },
     {
+      "id": "B-36",
+      "pool": "B",
+      "title": "Usage exhaustion for one account does not affect a second account",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-36 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-36 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 100000,
+        "final_amount": 500000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-37",
+      "pool": "B",
+      "title": "Reject a coupon whose UTC expiration date is today",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-37 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-38",
+      "pool": "B",
+      "title": "Apply before first use and reject after recording that use",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-38 | apply before first usage",
+          "pass": true
+        },
+        {
+          "label": "B-38 | record one use",
+          "pass": true
+        },
+        {
+          "label": "B-38 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-39",
+      "pool": "B",
+      "title": "Calculate a 12 percent discount on an eligible order",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-39 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-39 | calculate documented amounts",
+          "pass": false,
+          "detail": "expected -1375000 to deeply equal 15000"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": -1375000,
+        "final_amount": 1500000
+      },
+      "pass": false
+    },
+    {
+      "id": "B-40",
+      "pool": "B",
+      "title": "A coupon successfully applied before deletion is unavailable afterward",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-40 | create temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "B-40 | coupon applies before deletion",
+          "pass": true
+        },
+        {
+          "label": "B-40 | remove temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "B-40 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 404,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
       "id": "C-01",
       "pool": "C",
       "title": "Create a fixed coupon with valid fields",
@@ -1974,10 +2208,119 @@
         "url": "http://127.0.0.1:3000/api/admin/coupons"
       },
       "pass": true
+    },
+    {
+      "id": "C-36",
+      "pool": "C",
+      "title": "A new zero-minimum fixed coupon is usable on a low-value order",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-36 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-36 | created coupon returns expected totals",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-37",
+      "pool": "C",
+      "title": "A newly created percentage coupon uses its configured rate",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-37 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-37 | created coupon returns expected totals",
+          "pass": false,
+          "detail": "expected -1375000 to deeply equal 15000"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": false
+    },
+    {
+      "id": "C-38",
+      "pool": "C",
+      "title": "Reject a null minimum order amount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-38 | request rejected",
+          "pass": false,
+          "detail": "expected 200 to be within 400..499"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": false
+    },
+    {
+      "id": "C-39",
+      "pool": "C",
+      "title": "Reject an all-whitespace coupon code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-39 | request rejected",
+          "pass": false,
+          "detail": "expected 200 to be within 400..499"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": false
+    },
+    {
+      "id": "C-40",
+      "pool": "C",
+      "title": "Recreate a coupon code after its previous record was deleted",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-40 | create temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "C-40 | remove temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "C-40 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-40 | verify persisted coupon records",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
     }
   ],
-  "requests": 124,
-  "assertions": 135,
-  "engineFailures": 52,
+  "iterations": 1,
+  "requests": 156,
+  "assertions": 169,
+  "engineFailures": 59,
   "fixtureFailures": []
 }

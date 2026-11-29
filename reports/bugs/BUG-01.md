@@ -8,6 +8,6 @@
 
 **Observed** The update returned HTTP 200 and a follow-up read showed that the invalid phone was stored.
 
-**Cases** A-04, A-05, A-06, A-07, A-08
+**Cases** A-04, A-05, A-06, A-07, A-08, A-38, A-39
 
 ![Newman execution evidence](../../evidence/BUG-01.png)

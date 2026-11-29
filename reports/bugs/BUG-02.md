@@ -8,6 +8,6 @@
 
 **Observed** HTTP 200 with discount_amount = -4,500,000 and final_amount = 5,000,000.
 
-**Cases** B-01, B-08
+**Cases** B-01, B-08, B-39, C-37
 
 ![Newman execution evidence](../../evidence/BUG-02.png)

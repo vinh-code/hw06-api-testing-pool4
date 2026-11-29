@@ -6,7 +6,15 @@
     "conditions": "Use an authenticated fixture account and an otherwise valid profile. Change the phone to a nine-digit number or a ten-digit number starting with 1. Check the stored profile after the update.",
     "expected": "Reject the invalid phone with a client error and preserve the previous profile fields.",
     "actual": "The update returned HTTP 200 and a follow-up read showed that the invalid phone was stored.",
-    "cases": ["A-04", "A-05", "A-06", "A-07", "A-08"]
+    "cases": [
+      "A-04",
+      "A-05",
+      "A-06",
+      "A-07",
+      "A-08",
+      "A-38",
+      "A-39"
+    ]
   },
   {
     "id": "BUG-02",
@@ -15,7 +23,12 @@
     "conditions": "Use the seeded SAVE10 coupon and an eligible order total of 500,000 VND.",
     "expected": "HTTP success with discount_amount = 50,000 and final_amount = 450,000.",
     "actual": "HTTP 200 with discount_amount = -4,500,000 and final_amount = 5,000,000.",
-    "cases": ["B-01", "B-08"]
+    "cases": [
+      "B-01",
+      "B-08",
+      "B-39",
+      "C-37"
+    ]
   },
   {
     "id": "BUG-03",
@@ -24,7 +37,10 @@
     "conditions": "Use seeded BIGBUY at 500,000 VND or SAVE10 at 300,000 VND. Both totals match their respective minimum exactly.",
     "expected": "HTTP success for orders at the minimum when the other conditions are met.",
     "actual": "Both requests returned HTTP 400. The adjacent below- and above-threshold controls for BIGBUY ran separately.",
-    "cases": ["B-04", "B-07"]
+    "cases": [
+      "B-04",
+      "B-07"
+    ]
   },
   {
     "id": "BUG-04",
@@ -33,7 +49,18 @@
     "conditions": "Use the seeded admin and a unique coupon code for each independent case. Vary a single field while keeping the other values valid.",
     "expected": "Reject invalid coupon definitions with a client error.",
     "actual": "The endpoint returned HTTP 200 for unsupported discount type, zero or negative discount, negative minimum, invalid usage limit and missing required values.",
-    "cases": ["C-08", "C-13", "C-16", "C-17", "C-21", "C-25", "C-26", "C-29"]
+    "cases": [
+      "C-08",
+      "C-13",
+      "C-16",
+      "C-17",
+      "C-21",
+      "C-25",
+      "C-26",
+      "C-29",
+      "C-38",
+      "C-39"
+    ]
   },
   {
     "id": "BUG-05",
@@ -42,6 +69,8 @@
     "conditions": "Use the seeded admin and attempt to create a coupon with the already seeded BIGBUY code.",
     "expected": "Reject the duplicate with a 4xx response and keep the existing record unchanged.",
     "actual": "HTTP 500. The follow-up list check confirmed that the existing record stayed unchanged.",
-    "cases": ["C-07"]
+    "cases": [
+      "C-07"
+    ]
   }
 ]

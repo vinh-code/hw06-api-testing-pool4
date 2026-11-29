@@ -8,6 +8,6 @@
 
 **Observed** The endpoint returned HTTP 200 for unsupported discount type, zero or negative discount, negative minimum, invalid usage limit and missing required values.
 
-**Cases** C-08, C-13, C-16, C-17, C-21, C-25, C-26, C-29
+**Cases** C-08, C-13, C-16, C-17, C-21, C-25, C-26, C-29, C-38, C-39
 
 ![Newman execution evidence](../../evidence/BUG-04.png)

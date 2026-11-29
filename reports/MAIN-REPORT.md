@@ -5,20 +5,20 @@
 **Execution host** `http://127.0.0.1:3000`  
 **Execution tool** Postman Collection v2.1, Newman and htmlextra
 
-| Pool | Requirement | Operation | Generated | Student added | Executed | Passed | Failed |
+| Pool | Requirement | Operation | Initial AI cases | AI-assisted extensions | Executed | Passed | Failed |
 |---|---|---|---:|---:|---:|---:|---:|
-| A | FR-04 | PUT /api/users/me | 35 | 0 | 35 | 16 | 19 |
-| B | FR-09 | POST /api/apply-coupon | 35 | 0 | 35 | 30 | 5 |
-| C | FR-17 | POST /api/admin/coupons | 35 | 0 | 35 | 11 | 24 |
-| Total | | | 105 | 0 | 105 | 57 | 48 |
+| A | FR-04 | PUT /api/users/me | 35 | 5 | 40 | 19 | 21 |
+| B | FR-09 | POST /api/apply-coupon | 35 | 5 | 40 | 34 | 6 |
+| C | FR-17 | POST /api/admin/coupons | 35 | 5 | 40 | 13 | 27 |
+| Total | | | 105 | 15 | 120 | 66 | 54 |
 
 ## Specification and test process
 
 1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. Additional authorization cases remain open for the student's review.
 2. Generate focused case drafts by operation. Pool A covers phone partitions, profile fields and persistence. Pool B exercises four coupon conditions and covers arithmetic, threshold boundaries, recorded usage, active state and response amounts. Pool C covers coupon field partitions, uniqueness, authorization handling and create-to-apply behavior.
-3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The user must independently review the cases. Add independently authored cases in the review worksheets and integrate them before the final run.
+3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The student confirmed reviewing the baseline suite. The 15 [AI-assisted extensions](EXTENSIONS.md) address gaps in the initial drafts, with the missing coverage recorded for each case. They are available for review. The independent student-authorship requirement remains open.
 4. Run the reviewed AI cases against an isolated copy of EShop. Setup obtains separate seeded user and admin sessions. Each run resets the demo database and inserts controlled usage histories for applicable tests. The collection-level pre-request script upserts `X-Student-Id` and logs the observed header before every request.
-5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 124 requests and 135 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
+5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 156 requests and 169 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
 
 ## Test oracle
 
@@ -26,15 +26,15 @@ Successful operations expect a 2xx response and a JSON object. Invalid business 
 
 ## Postman and Newman features used
 
-Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. A separate collection uses three [CSV iterations](../postman/coupon-boundaries.csv) around the BIGBUY minimum. Newman ran the same parameterized request with each row. The [data-driven run](runs/data/newman.html) independently confirmed a failure at the exact minimum. These iterations are outside the 105-case count. Monitors and mock servers were outside this local run.
+Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. A separate collection uses three [CSV iterations](../postman/coupon-boundaries.csv) around the BIGBUY minimum. Newman ran the same parameterized request with each row. The [data-driven run](runs/data/newman.html) independently confirmed a failure at the exact minimum. These iterations are outside the 120-case count. Monitors and mock servers were outside this local run.
 
 ## Findings and evidence
 
-Five business defects were confirmed from the contract suite. Details, associated cases and the expected/observed results are in the [bug report](BUG-REPORT.md). The console screenshot shows the pre-request hook for each primary API.
+Five groups of business defects were confirmed from the contract suite. The 15 extensions contain nine passes and six failures. These six failures map to the existing phone validation, percent calculation and coupon input validation groups. Details, associated cases and the expected/observed results are in the [bug report](BUG-REPORT.md). The console screenshot shows the pre-request hook for each primary API.
 
 ![Header console evidence](../evidence/header-console.png)
 
- Full run [HTML](runs/full/newman.html), [summary](runs/full/summary.json), and [header console transcript](runs/full/header-console.txt). The demo target uses synthetic fixture accounts and data.
+Full run [HTML](runs/full/newman.html), [summary](runs/full/summary.json), and [header console transcript](runs/full/header-console.txt). The demo target uses synthetic fixture accounts and data.
 
 ## CI/CD and deliverables
 

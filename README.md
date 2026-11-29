@@ -21,18 +21,18 @@ npm run test:data
 HW06_DEMO_FAILURE=1 npm run test:ci
 ```
 
-The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes all 105 cases. The intentional demonstration shows one failing case on the same corrected build. The data-driven companion run tests three boundary values using CSV and reproduces one original EShop defect. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
+The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes all 120 cases. The intentional demonstration shows one failing case on the same corrected build. The data-driven companion run tests three boundary values using CSV and reproduces one original EShop defect. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
 
 The collection and local environment are in [postman/](postman/). Import both for Postman. Start the pinned demo SUT and apply the [usage fixtures](scripts/seed.py) before using Postman's Collection Runner. Do this in a disposable local clone.
 
 ## Verified test summary
 
-| Pool | AI generated | Student added | Executed | Passed | Failed |
+| Pool | Initial AI cases | AI-assisted extensions | Executed | Passed | Failed |
 |---|---:|---:|---:|---:|---:|
-| A | 35 | 0 | 35 | 16 | 19 |
-| B | 35 | 0 | 35 | 30 | 5 |
-| C | 35 | 0 | 35 | 11 | 24 |
-| **Total** | **105** | **0** | **105** | **57** | **48** |
+| A | 35 | 5 | 40 | 19 | 21 |
+| B | 35 | 5 | 40 | 34 | 6 |
+| C | 35 | 5 | 40 | 13 | 27 |
+| **Total** | **105** | **15** | **120** | **66** | **54** |
 
 Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REPORT.md), [Newman full run](reports/runs/full/newman.html), [AI Audit](reports/AI-AUDIT.md) and [CI/CD](reports/CI-CD.md).
 
@@ -46,4 +46,4 @@ Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REP
 | AI test generator design | 10 | |
 | Total | 100 | |
 
-Student review, original extensions, the self-drawn design diagram and the final self-assessment still require student input. [Review worksheets](review/) · [Diagram instructions](design/DIAGRAM-INSTRUCTIONS.md).
+The student confirmed reviewing the initial suite. The new AI-assisted extensions are available for review in the [extensions report](reports/EXTENSIONS.md). Independently authored test cases, a self-drawn diagram and the final self-assessment remain student deliverables. [Review worksheets](review/) · [Diagram instructions](design/DIAGRAM-INSTRUCTIONS.md).

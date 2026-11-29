@@ -22,12 +22,16 @@ def workbook():
     book = Workbook()
     overview = book.active
     overview.title = "Summary"
-    overview.append(["Pool", "AI generated", "Student added", "Executed", "Passed", "Failed"])
+    overview.append(["Pool", "Initial AI cases", "AI-assisted extensions", "Executed", "Passed", "Failed"])
+    draft_counts = {}
+    extension_counts = {}
     for pool in "ABC":
         cases = [case for case in RESULTS.values() if case["pool"] == pool]
         passed = sum(case["pass"] for case in cases)
-        overview.append([pool, len(cases), 0, len(cases), passed, len(cases) - passed])
-    overview.append(["Total", len(RESULTS), 0, len(RESULTS),
+        draft_counts[pool] = len(json.loads((ROOT / f"cases/raw/{pool}.json").read_text()))
+        extension_counts[pool] = len(json.loads((ROOT / f"cases/extensions/{pool}.json").read_text()))
+        overview.append([pool, draft_counts[pool], extension_counts[pool], len(cases), passed, len(cases) - passed])
+    overview.append(["Total", sum(draft_counts.values()), sum(extension_counts.values()), len(RESULTS),
                      sum(case["pass"] for case in RESULTS.values()),
                      sum(not case["pass"] for case in RESULTS.values())])
     overview.append(["Confirmed grouped defects", len(CATALOG)])
@@ -36,18 +40,26 @@ def workbook():
     overview.append(["SUT revision", SUMMARY["revision"]])
     decision = book.create_sheet("AI review counts")
     decision.append(["Pool", "VALID", "INVALID", "INCOMPLETE", "Reviewer"])
+    extended = book.create_sheet("Extensions")
+    extended.append(["Case ID", "Requirement", "Scenario", "Setup", "Expected", "Why initial draft missed it",
+                     "HTTP observed", "Result"])
     for pool in "ABC":
         sheet = book.create_sheet("Pool " + pool)
         sheet.append(["Case ID", "Requirement", "API", "Final scenario", "Auth / setup",
                       "Request override", "Expected outcome", "Audit decision",
                       "AI review reason", "Correction", "Student decision", "HTTP observed",
-                      "Observed amounts / checks", "Result"])
+                      "Observed amounts / checks", "Result", "Case source"])
         drafts = json.loads((ROOT / f"cases/raw/{pool}.json").read_text())
         reviews = {entry["id"]: entry for entry in json.loads((ROOT / f"cases/audit/{pool}.json").read_text())}
         statuses = Counter(entry["draftStatus"] for entry in reviews.values())
         decision.append([pool, statuses["VALID"], statuses["INVALID"], statuses["INCOMPLETE"], "Codex"])
-        for draft in drafts:
-            review = reviews[draft["id"]]
+        extensions = json.loads((ROOT / f"cases/extensions/{pool}.json").read_text())
+        for draft in drafts + extensions:
+            review = reviews.get(draft["id"], {
+                "draftStatus": "Extension",
+                "reviewReason": draft.get("whyMissed", ""),
+                "correction": {},
+            })
             case = {**draft, **review["correction"]}
             result = RESULTS[case["id"]]
             expected = {
@@ -61,8 +73,13 @@ def workbook():
                 expected += " " + str(case["amounts"])
             if case.get("verify"):
                 expected += " · verify " + case["verify"]
+            if case.get("applyAmounts"):
+                expected += f" · apply at {case['applyTotal']} → {case['applyAmounts']}"
             setup = case.get("auth", "admin" if pool == "C" else "user")
-            setup += " · " + case.get("before", case.get("fixture", "seeded account"))
+            details = [case[key] for key in ("before", "fixture") if case.get(key)]
+            if case.get("snapshotAuth"):
+                details.append("compare " + case["snapshotAuth"] + " profile")
+            setup += " · " + " · ".join(details or ["seeded account"])
             observed = result["observed"]
             checks = " · ".join(a["detail"] for a in result["assertions"] if not a["pass"])
             request = case.get("wire", json.dumps(case["patch"], ensure_ascii=False))
@@ -71,28 +88,32 @@ def workbook():
             sheet.append([case["id"], case["basis"], result["endpoint"], case["title"], setup,
                           request, expected, review["draftStatus"], review["reviewReason"],
                           json.dumps(review["correction"], ensure_ascii=False) if review["correction"] else "",
-                          "", observed.get("status"),
+                          "Prior suite reviewed per student" if "whyMissed" not in draft else "Pending review of extension",
+                          observed.get("status"),
                           checks or str({key: value for key, value in observed.items() if key.endswith("_amount")}),
-                          "PASS" if result["pass"] else "FAIL"])
-    original = book.create_sheet("Student additions")
-    original.append(["Case ID", "Requirement", "Scenario", "Setup", "Expected", "Why AI missed it", "Observed", "Result"])
-    for pool in "ABC":
-        for index in range(1, 6):
-            original.append([f"{pool}-H{index:02}"])
+                          "PASS" if result["pass"] else "FAIL",
+                          "AI-assisted extension" if "whyMissed" in draft else "Initial AI draft"])
+            if "whyMissed" in draft:
+                extended.append([case["id"], case["basis"], case["title"], setup, expected, case["whyMissed"],
+                                 observed.get("status"), "PASS" if result["pass"] else "FAIL"])
     for sheet in book:
         sheet.freeze_panes = "B2"
         sheet.auto_filter.ref = sheet.dimensions if sheet.title.startswith("Pool ") else None
-        widths = [13, 19, 28, 54, 34, 46, 46, 17, 54, 45, 20, 14, 52, 12]
+        widths = [13, 19, 28, 54, 34, 46, 46, 17, 54, 45, 30, 14, 52, 12, 26]
         if sheet.title.startswith("Pool "):
             for index, width in enumerate(widths, 1):
                 sheet.column_dimensions[get_column_letter(index)].width = width
+        elif sheet.title == "Extensions":
+            for index, width in enumerate([13, 20, 54, 48, 48, 66, 14, 12], 1):
+                sheet.column_dimensions[get_column_letter(index)].width = width
+            sheet.auto_filter.ref = sheet.dimensions
         else:
             for index in range(1, sheet.max_column + 1):
                 sheet.column_dimensions[get_column_letter(index)].width = 24
             sheet.column_dimensions["A"].width = 32
             sheet.column_dimensions["B"].width = 48
         for row in sheet:
-            sheet.row_dimensions[row[0].row].height = 32 if row[0].row == 1 else 45
+            sheet.row_dimensions[row[0].row].height = 32 if row[0].row == 1 else 60 if sheet.title == "Extensions" else 45
             for cell in row:
                 cell.alignment = Alignment(wrap_text=True, vertical="center")
                 if cell.row == 1:
