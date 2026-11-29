@@ -1,0 +1,30 @@
+[
+  {
+    "id": "B-H04",
+    "title": "Validate the complete successful coupon envelope",
+    "basis": "FR-09; API 5.1 and documented implementation fields",
+    "expect": "discount",
+    "patch": {},
+    "whyMissed": "B-35 checks the two monetary fields. This also checks the success flag, coupon ID, message and amount conservation.",
+    "amounts": [
+      50000,
+      550000
+    ],
+    "couponSchema": true,
+    "status": 200
+  },
+  {
+    "id": "B-H05",
+    "title": "Preview the same unused coupon twice without spending its usage",
+    "basis": "FR-09 C5",
+    "expect": "discount",
+    "patch": {},
+    "whyMissed": "The previous draft checks pre-recorded use. It does not repeat preview on the same unused fixture.",
+    "before": "repeatPreview",
+    "amounts": [
+      50000,
+      550000
+    ],
+    "status": 200
+  }
+]

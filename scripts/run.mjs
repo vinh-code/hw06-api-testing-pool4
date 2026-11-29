@@ -90,7 +90,7 @@ try {
     });
     runner.on('request', (error, args) => {
       if (error || !args?.response) return;
-      const match = args.item.name.match(/^([ABC]-\d{2}) \| target$/);
+      const match = args.item.name.match(/^([ABC]-H?\d{2}) \| target$/);
       if (!match) return;
       const record = summaries.get(match[1]);
       record.observed.status = args.response.code;
@@ -105,7 +105,7 @@ try {
       }
     });
     runner.on('assertion', (error, args) => {
-      const match = args.assertion.match(/^([ABC]-\d{2}) \|/);
+      const match = args.assertion.match(/^([ABC]-H?\d{2}) \|/);
       const assertion = { label: args.assertion, pass: !error };
       if (error) {
         assertion.detail = error.message

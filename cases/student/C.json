@@ -1,0 +1,49 @@
+[
+  {
+    "id": "C-H02",
+    "title": "Reject a fractional per-user usage limit",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "max_uses_per_user": 1.5
+    },
+    "whyMissed": "The earlier partitions covered zero, negative, missing and string values. They omitted a non-integer number."
+  },
+  {
+    "id": "C-H03",
+    "title": "Reject a well-formed date string that is not a calendar date",
+    "basis": "FR-17; API 6.4",
+    "expect": "reject",
+    "patch": {
+      "expired_at": "2025-02-30"
+    },
+    "whyMissed": "C-31 checks a malformed string. This exercises calendar validity after the date pattern passes."
+  },
+  {
+    "id": "C-H04",
+    "title": "Reject an explicit null per-user usage limit",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "max_uses_per_user": null
+    },
+    "whyMissed": "C-27 omits the field. Sending explicit null exercises a distinct input partition."
+  },
+  {
+    "id": "C-H05",
+    "title": "Read back every field of a newly created coupon",
+    "basis": "FR-17; API 6.4",
+    "expect": "created",
+    "patch": {
+      "code": "HW06-H-READBACK",
+      "type": "percent",
+      "discount_value": 17,
+      "min_order_amount": 123000,
+      "expired_at": "2099-06-30",
+      "max_uses_per_user": 3
+    },
+    "whyMissed": "C-01 and C-35 do not compare all six create fields against the stored coupon or validate its activation flag.",
+    "verify": "couponRecord",
+    "status": 200
+  }
+]

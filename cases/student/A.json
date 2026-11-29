@@ -1,0 +1,47 @@
+[
+  {
+    "id": "A-H02",
+    "title": "Reject an explicit null name without changing the profile",
+    "basis": "FR-04; API 2.2",
+    "expect": "reject",
+    "patch": {
+      "name": null
+    },
+    "whyMissed": "The first draft covered several incorrect name types and omitted explicit null.",
+    "before": "validProfileSnapshot",
+    "verify": "unchanged"
+  },
+  {
+    "id": "A-H03",
+    "title": "Reject an explicit null shipping address without changing the profile",
+    "basis": "FR-04; API 2.2",
+    "expect": "reject",
+    "patch": {
+      "shipping_address": null
+    },
+    "whyMissed": "The first draft covered several incorrect address types and omitted explicit null.",
+    "before": "validProfileSnapshot",
+    "verify": "unchanged"
+  },
+  {
+    "id": "A-H04",
+    "title": "Reject a structurally valid token with an invalid signature",
+    "basis": "SEC-02",
+    "expect": "deny",
+    "patch": {},
+    "whyMissed": "A-29 covers malformed token syntax. This checks signature verification on a three-part token.",
+    "auth": "badSignature"
+  },
+  {
+    "id": "A-H05",
+    "title": "Read back profile types and keep the original account ID",
+    "basis": "FR-04; API 2.2",
+    "expect": "profile",
+    "patch": {
+      "name": "Hồ sơ kiểm tra schema",
+      "phone": "0887654321"
+    },
+    "whyMissed": "The original read-back checks exercised the submitted values and individual fields without checking all the listed types together.",
+    "verify": "profileSchema"
+  }
+]
