@@ -1,0 +1,339 @@
+[
+  {
+    "id": "A-01",
+    "title": "Update all profile fields",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {},
+    "verify": "submitted",
+    "ci": true
+  },
+  {
+    "id": "A-02",
+    "title": "Accept ten digits with leading zero",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "phone": "0912345678"
+    },
+    "ci": true
+  },
+  {
+    "id": "A-03",
+    "title": "Accept eleven digits with leading zero",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "phone": "09123456789"
+    },
+    "ci": true
+  },
+  {
+    "id": "A-04",
+    "title": "Reject a nine-digit phone",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "091234567"
+    }
+  },
+  {
+    "id": "A-05",
+    "title": "Reject a twelve-digit phone",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "091234567890"
+    }
+  },
+  {
+    "id": "A-06",
+    "title": "Reject a ten-digit phone that does not begin with zero",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "1912345678"
+    }
+  },
+  {
+    "id": "A-07",
+    "title": "Reject an eleven-digit phone that does not begin with zero",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "19123456789"
+    }
+  },
+  {
+    "id": "A-08",
+    "title": "Reject letters inside a phone",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "09123a5678"
+    }
+  },
+  {
+    "id": "A-09",
+    "title": "Reject embedded phone spacing",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "091 234567"
+    }
+  },
+  {
+    "id": "A-10",
+    "title": "Reject leading plus sign",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "+912345678"
+    }
+  },
+  {
+    "id": "A-11",
+    "title": "Reject a phone represented as a number",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": 912345678
+    }
+  },
+  {
+    "id": "A-12",
+    "title": "Reject a phone represented as a boolean",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": true
+    }
+  },
+  {
+    "id": "A-13",
+    "title": "Reject a phone represented as an object",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": {
+        "value": "0912345678"
+      }
+    }
+  },
+  {
+    "id": "A-14",
+    "title": "Reject a phone with non-ASCII numerals",
+    "basis": "FR-04",
+    "expect": "reject",
+    "patch": {
+      "phone": "０９１２３４５６７８"
+    }
+  },
+  {
+    "id": "A-15",
+    "title": "Accept a name with Vietnamese diacritics",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Nguyễn Thị Ánh"
+    }
+  },
+  {
+    "id": "A-16",
+    "title": "Accept a hyphenated name",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "An-Marie Lê"
+    }
+  },
+  {
+    "id": "A-17",
+    "title": "Accept an apostrophe in a normal name",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Minh O’Connor"
+    }
+  },
+  {
+    "id": "A-18",
+    "title": "Reject an object as a name",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "name": {
+        "given": "An"
+      }
+    }
+  },
+  {
+    "id": "A-19",
+    "title": "Reject an array as a name",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "name": [
+        "An",
+        "Bảo"
+      ]
+    }
+  },
+  {
+    "id": "A-20",
+    "title": "Reject a boolean as a name",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "name": false
+    }
+  },
+  {
+    "id": "A-21",
+    "title": "Reject a numeric name",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "name": 12345
+    }
+  },
+  {
+    "id": "A-22",
+    "title": "Accept an address with punctuation and unit number",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "shipping_address": "Tầng 2, số 10/5, P. 3, TP.HCM"
+    },
+    "verify": "submitted"
+  },
+  {
+    "id": "A-23",
+    "title": "Accept a multiline shipping address",
+    "basis": "API 2.2",
+    "expect": "profile",
+    "patch": {
+      "shipping_address": "12 Nguyễn Huệ\nQuận 1, TP.HCM"
+    }
+  },
+  {
+    "id": "A-24",
+    "title": "Reject an array as an address",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "shipping_address": [
+        "12 Nguyễn Huệ",
+        "Quận 1"
+      ]
+    }
+  },
+  {
+    "id": "A-25",
+    "title": "Reject an object as an address",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "shipping_address": {
+        "street": "Nguyễn Huệ"
+      }
+    }
+  },
+  {
+    "id": "A-26",
+    "title": "Reject a boolean as an address",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "shipping_address": true
+    }
+  },
+  {
+    "id": "A-27",
+    "title": "Reject a numeric address",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {
+      "shipping_address": 123456
+    }
+  },
+  {
+    "id": "A-28",
+    "title": "Reject a profile update when authorization is missing",
+    "basis": "FR-04; SEC-02",
+    "expect": "deny",
+    "patch": {},
+    "auth": "none",
+    "ci": true
+  },
+  {
+    "id": "A-29",
+    "title": "Reject a profile update with an invalid token",
+    "basis": "SEC-02",
+    "expect": "deny",
+    "patch": {},
+    "auth": "invalid",
+    "ci": true
+  },
+  {
+    "id": "A-30",
+    "title": "Reject malformed JSON on an authenticated update",
+    "basis": "API 2.2",
+    "expect": "reject",
+    "patch": {},
+    "wire": "{\"name\":",
+    "ci": true
+  },
+  {
+    "id": "A-31",
+    "title": "Use the expected response envelope on successful update",
+    "basis": "API 2.2",
+    "expect": "profile",
+    "patch": {
+      "name": "Người dùng kiểm thử"
+    }
+  },
+  {
+    "id": "A-32",
+    "title": "Preserve the account email across a profile update",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Tên hiển thị mới"
+    },
+    "verify": "email"
+  },
+  {
+    "id": "A-33",
+    "title": "Keep the user role after a routine profile update",
+    "basis": "FR-04; SEC-06",
+    "expect": "profile",
+    "patch": {
+      "name": "Đổi tên thông thường"
+    },
+    "verify": "role"
+  },
+  {
+    "id": "A-34",
+    "title": "Persist the second update for the same account",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Bản cập nhật thứ hai",
+      "phone": "0888888888"
+    },
+    "before": "profileUpdate",
+    "verify": "submitted"
+  },
+  {
+    "id": "A-35",
+    "title": "An admin editing their own profile retains the admin role",
+    "basis": "FR-04",
+    "expect": "profile",
+    "patch": {
+      "name": "Quản trị EShop"
+    },
+    "auth": "admin",
+    "verify": "adminRole"
+  }
+]
