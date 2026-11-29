@@ -176,3 +176,13 @@ The student reported that the lecturer allowed broad AI assistance in class. The
 - [Diagram and design assets](../design/)
 - [Public repository and published issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues)
 - [GitHub Actions evidence](CI-CD.md)
+
+## Interaction 8 — 2026-11-29 13:31:08
+
+**Prompt summary**
+
+The student selected five checks covering profile role preservation, missing and invalid coupon authentication, per-account coupon usage limits and the admin create permission.
+
+**Output**
+
+Codex checked the selections against the written requirements and pinned source and documented the expected controls. The records credit the student for selecting these checks. The selections were documented as source review and do not add Newman verdicts. [Security review](SECURITY-REVIEW.md)

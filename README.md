@@ -36,6 +36,8 @@ The collection and local environment are in [postman/](postman/). Import both fo
 
 Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REPORT.md), [Newman full run](reports/runs/full/newman.html), [AI Audit](reports/AI-AUDIT.md) and [CI/CD](reports/CI-CD.md). [Public GitHub repository](https://github.com/vinh-code/hw06-api-testing-pool4) · [GitHub Issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues)
 
+Five [student-selected security checks](reports/SECURITY-REVIEW.md) are documented as source review. The Newman table above covers executed tests.
+
 ## Self-assessment
 
 | Criteria | Available | Student self-assessment |
