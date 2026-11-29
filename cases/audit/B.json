@@ -1,0 +1,265 @@
+[
+  {
+    "id": "B-01",
+    "draftStatus": "VALID",
+    "reviewReason": "500000 × 10 / 100 = 50000. Expected final amount is 450000.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-02",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-03",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-04",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 uses an inclusive minimum. For BIGBUY at 500000 the fixed deduction is 50000.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-05",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-06",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-07",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 uses an inclusive minimum. For SAVE10 at 300000 the 10% deduction is 30000.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-08",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-09",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-10",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-11",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-12",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-13",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1; API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-14",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-15",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-16",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-17",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-18",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-19",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-20",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-21",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-22",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-23",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-24",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-25",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "The example shows a JSON number, while number coercion is unspecified. Assert the documented numeric representation with a valid JSON number at a distinct total.",
+    "correction": {
+      "title": "Accept a numeric total of 650000",
+      "patch": {
+        "total_amount": 650000
+      },
+      "expect": "discount",
+      "amounts": [
+        50000,
+        600000
+      ]
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-26",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-27",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-28",
+    "draftStatus": "VALID",
+    "reviewReason": "An array does not represent the single monetary amount shown in the API specification. Expected rejection follows the stated strict input-type assumption.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-29",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "Calling apply does not itself establish historical usage. Seed one usage row for the signed-in test account before the request.",
+    "correction": {
+      "fixture": "One recorded prior use for seeded user"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-30",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "Seed two prior uses linked to the authenticated test account, so the test starts at the defined limit.",
+    "correction": {
+      "fixture": "Two recorded prior uses for seeded user"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-31",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "Seed above-limit history explicitly to represent preexisting data.",
+    "correction": {
+      "fixture": "Three prior uses against a cap of two"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-32",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-09 C5 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-33",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "A missing coupon is not evidence that deletion happened. Create the coupon in a setup request, then delete the returned identifier before testing apply.",
+    "correction": {
+      "before": "deleteCoupon"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-34",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "B-35",
+    "draftStatus": "VALID",
+    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  }
+]
