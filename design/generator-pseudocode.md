@@ -1,6 +1,6 @@
 # API test-generator pseudocode
 
-Design prepared with Codex for the specification-driven generator required at Bloom-AI G9.5.
+Specification-driven test generator pseudocode corresponding to the student-designed workflow diagram (Bloom-AI G9.5).
 
 ```text
 INPUT API specification, EShop requirements, selected operations, sample fixtures
