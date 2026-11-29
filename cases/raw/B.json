@@ -1,0 +1,388 @@
+[
+  {
+    "id": "B-01",
+    "title": "Apply a known percentage coupon",
+    "basis": "FR-09",
+    "expect": "discount",
+    "patch": {
+      "code": "SAVE10",
+      "total_amount": 500000
+    },
+    "amounts": [
+      50000,
+      450000
+    ]
+  },
+  {
+    "id": "B-02",
+    "title": "Apply a fixed-value coupon above the minimum",
+    "basis": "FR-09",
+    "expect": "discount",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 600000
+    },
+    "amounts": [
+      50000,
+      550000
+    ],
+    "ci": true
+  },
+  {
+    "id": "B-03",
+    "title": "Reject a fixed coupon one dong below the minimum",
+    "basis": "FR-09 C3",
+    "expect": "reject",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 499999
+    },
+    "ci": true
+  },
+  {
+    "id": "B-04",
+    "title": "Accept a fixed coupon exactly at the minimum",
+    "basis": "FR-09 C3",
+    "expect": "discount",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 500000
+    },
+    "amounts": [
+      50000,
+      450000
+    ]
+  },
+  {
+    "id": "B-05",
+    "title": "Accept a fixed coupon one dong above the minimum",
+    "basis": "FR-09 C3",
+    "expect": "discount",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 500001
+    },
+    "amounts": [
+      50000,
+      450001
+    ],
+    "ci": true
+  },
+  {
+    "id": "B-06",
+    "title": "Reject a percent coupon one dong below its minimum",
+    "basis": "FR-09 C3",
+    "expect": "reject",
+    "patch": {
+      "code": "SAVE10",
+      "total_amount": 299999
+    },
+    "ci": true
+  },
+  {
+    "id": "B-07",
+    "title": "Accept a percent coupon exactly at its minimum",
+    "basis": "FR-09 C3",
+    "expect": "discount",
+    "patch": {
+      "code": "SAVE10",
+      "total_amount": 300000
+    },
+    "amounts": [
+      30000,
+      270000
+    ]
+  },
+  {
+    "id": "B-08",
+    "title": "Apply the percent formula to another round total",
+    "basis": "FR-09",
+    "expect": "discount",
+    "patch": {
+      "code": "SAVE10",
+      "total_amount": 310000
+    },
+    "amounts": [
+      31000,
+      279000
+    ]
+  },
+  {
+    "id": "B-09",
+    "title": "Keep a fixed discount unchanged when the total increases",
+    "basis": "FR-09",
+    "expect": "discount",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 800000
+    },
+    "amounts": [
+      50000,
+      750000
+    ]
+  },
+  {
+    "id": "B-10",
+    "title": "Reject a code that does not exist",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-DOES-NOT-EXIST"
+    },
+    "ci": true
+  },
+  {
+    "id": "B-11",
+    "title": "Reject an inactive coupon even with a qualifying total",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-INACTIVE"
+    },
+    "ci": true
+  },
+  {
+    "id": "B-12",
+    "title": "Reject an expired coupon with a qualifying total",
+    "basis": "FR-09 C2",
+    "expect": "reject",
+    "patch": {
+      "code": "EXPIRED"
+    },
+    "ci": true
+  },
+  {
+    "id": "B-13",
+    "title": "Reject a missing code field",
+    "basis": "FR-09 C1; API 5.1",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "code"
+    ],
+    "ci": true
+  },
+  {
+    "id": "B-14",
+    "title": "Reject an empty code",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": ""
+    },
+    "ci": true
+  },
+  {
+    "id": "B-15",
+    "title": "Reject a whitespace-only code",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": "   "
+    }
+  },
+  {
+    "id": "B-16",
+    "title": "Reject a null code",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": null
+    }
+  },
+  {
+    "id": "B-17",
+    "title": "Reject an object as a code",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "code": {
+        "value": "BIGBUY"
+      }
+    }
+  },
+  {
+    "id": "B-18",
+    "title": "Reject an array as a code",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "code": [
+        "BIGBUY"
+      ]
+    }
+  },
+  {
+    "id": "B-19",
+    "title": "Reject a number as a code",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "code": 12345
+    }
+  },
+  {
+    "id": "B-20",
+    "title": "Reject a missing total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "total_amount"
+    ]
+  },
+  {
+    "id": "B-21",
+    "title": "Reject a null total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": null
+    }
+  },
+  {
+    "id": "B-22",
+    "title": "Reject a zero total below the minimum",
+    "basis": "FR-09 C3",
+    "expect": "reject",
+    "patch": {
+      "total_amount": 0
+    }
+  },
+  {
+    "id": "B-23",
+    "title": "Reject a negative total below the minimum",
+    "basis": "FR-09 C3",
+    "expect": "reject",
+    "patch": {
+      "total_amount": -1
+    }
+  },
+  {
+    "id": "B-24",
+    "title": "Reject a nonnumeric total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": "six hundred thousand"
+    }
+  },
+  {
+    "id": "B-25",
+    "title": "Reject a numeric string in place of a JSON number",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": "600000"
+    }
+  },
+  {
+    "id": "B-26",
+    "title": "Reject a boolean total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": true
+    }
+  },
+  {
+    "id": "B-27",
+    "title": "Reject an object as a total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": {
+        "amount": 600000
+      }
+    }
+  },
+  {
+    "id": "B-28",
+    "title": "Reject an array as a total",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {
+      "total_amount": [
+        600000
+      ]
+    }
+  },
+  {
+    "id": "B-29",
+    "title": "Accept remaining usage when one of two uses was recorded",
+    "basis": "FR-09 C5",
+    "expect": "discount",
+    "patch": {
+      "code": "HW06-ONE-USE"
+    },
+    "amounts": [
+      100000,
+      500000
+    ],
+    "ci": true
+  },
+  {
+    "id": "B-30",
+    "title": "Reject when two of two uses were recorded",
+    "basis": "FR-09 C5",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-EXHAUSTED"
+    },
+    "ci": true
+  },
+  {
+    "id": "B-31",
+    "title": "Reject when historical usage is already above the limit",
+    "basis": "FR-09 C5",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-ABOVE-LIMIT"
+    }
+  },
+  {
+    "id": "B-32",
+    "title": "Accept valid coupon with zero previous usage and cap of two",
+    "basis": "FR-09 C5",
+    "expect": "discount",
+    "patch": {
+      "code": "VIP100"
+    },
+    "amounts": [
+      100000,
+      500000
+    ]
+  },
+  {
+    "id": "B-33",
+    "title": "Reject a recently deleted code",
+    "basis": "FR-09 C1",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-DELETED"
+    }
+  },
+  {
+    "id": "B-34",
+    "title": "Reject a request with malformed JSON",
+    "basis": "API 5.1",
+    "expect": "reject",
+    "patch": {},
+    "wire": "{\"code\":",
+    "ci": true
+  },
+  {
+    "id": "B-35",
+    "title": "Return numeric discount and final amounts on success",
+    "basis": "API 5.1",
+    "expect": "discount",
+    "patch": {
+      "code": "BIGBUY",
+      "total_amount": 700000
+    },
+    "amounts": [
+      50000,
+      650000
+    ]
+  }
+]
