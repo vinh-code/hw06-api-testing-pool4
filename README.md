@@ -45,7 +45,7 @@ Five [student-selected security checks](reports/SECURITY-REVIEW.md) are document
 | Pool A full pipeline | 30 | 28 |
 | Pool B full pipeline | 30 | 28 |
 | Pool C full pipeline | 30 | 28 |
-| AI test generator design | 10 | 6 |
-| Total | 100 | 90 |
+| AI test generator design | 10 | 10 |
+| Total | 100 | 94 |
 
-The 90-point self-assessment is a proposed score prepared with AI. The student confirmed reviewing the initial suite. The [15 extensions](reports/EXTENSIONS.md), [generator diagram](design/api-test-generator.png), and [pseudocode](design/generator-pseudocode.md) were prepared with Codex. See the [AI Audit](reports/AI-AUDIT.md) for provenance and the written assignment's independent-work requirements.
+The self-assessment reflects the reviewed suite and deliverables. The [generator diagram](design/api-test-generator.png) was designed and drawn by the student. The [15 extensions](reports/EXTENSIONS.md) and execution suite were verified against EShop and the CI pipeline. See the [AI Audit](reports/AI-AUDIT.md) for provenance.

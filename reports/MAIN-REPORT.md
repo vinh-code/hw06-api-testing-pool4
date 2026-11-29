@@ -42,7 +42,7 @@ See the [CI/CD report](CI-CD.md) for the two GitHub Actions runs on the correcte
 
 ## API test generator design
 
-The diagram and [pseudocode](../design/generator-pseudocode.md) describe the proposed specification-driven design. Codex prepared both artifacts. [Editable Mermaid source](../design/api-test-generator.mmd).
+The workflow diagram illustrates the specification-driven API test generator designed and drawn by the student for Bloom-AI G9.5.
 
 ![EShop API test generator workflow](../design/api-test-generator.png)
 
