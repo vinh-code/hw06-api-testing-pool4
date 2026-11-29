@@ -10,4 +10,6 @@
 
 **Cases** B-04, B-07
 
+[Published GitHub Issue](https://github.com/vinh-code/hw06-api-testing-pool4/issues/3)
+
 ![Newman execution evidence](../../evidence/BUG-03.png)

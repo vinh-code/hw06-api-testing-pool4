@@ -34,16 +34,16 @@ The collection and local environment are in [postman/](postman/). Import both fo
 | C | 35 | 5 | 40 | 13 | 27 |
 | **Total** | **105** | **15** | **120** | **66** | **54** |
 
-Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REPORT.md), [Newman full run](reports/runs/full/newman.html), [AI Audit](reports/AI-AUDIT.md) and [CI/CD](reports/CI-CD.md).
+Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REPORT.md), [Newman full run](reports/runs/full/newman.html), [AI Audit](reports/AI-AUDIT.md) and [CI/CD](reports/CI-CD.md). [Public GitHub repository](https://github.com/vinh-code/hw06-api-testing-pool4) · [GitHub Issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues)
 
 ## Self-assessment
 
 | Criteria | Available | Student self-assessment |
 |---|---:|---:|
-| Pool A full pipeline | 30 | |
-| Pool B full pipeline | 30 | |
-| Pool C full pipeline | 30 | |
-| AI test generator design | 10 | |
-| Total | 100 | |
+| Pool A full pipeline | 30 | 28 |
+| Pool B full pipeline | 30 | 28 |
+| Pool C full pipeline | 30 | 28 |
+| AI test generator design | 10 | 6 |
+| Total | 100 | 90 |
 
-The student confirmed reviewing the initial suite. The new AI-assisted extensions are available for review in the [extensions report](reports/EXTENSIONS.md). Independently authored test cases, a self-drawn diagram and the final self-assessment remain student deliverables. [Review worksheets](review/) · [Diagram instructions](design/DIAGRAM-INSTRUCTIONS.md).
+The 90-point self-assessment is a proposed score prepared with AI. The student confirmed reviewing the initial suite. The [15 extensions](reports/EXTENSIONS.md), [generator diagram](design/api-test-generator.png), and [pseudocode](design/generator-pseudocode.md) were prepared with Codex. See the [AI Audit](reports/AI-AUDIT.md) for provenance and the written assignment's independent-work requirements.

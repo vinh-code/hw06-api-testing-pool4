@@ -137,6 +137,9 @@ def page(title, content):
 
 def bug_pages():
     index = ["# Confirmed business defects", "", "These findings are grouped from the Newman full run.", ""]
+    if all(bug.get("githubIssue") for bug in CATALOG):
+        index.extend(["[GitHub Issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues) · "
+                      "[Screenshot of the published issue list](../evidence/github-issues.png)", ""])
     for bug in CATALOG:
         escape = html.escape
         rows = []
@@ -155,6 +158,8 @@ def bug_pages():
                    + ''.join(rows) + '</tbody></table>')
         (OUTPUT / f'{bug["id"]}.html').write_text(page(bug["title"], content))
         filename = f'{bug["id"]}.md'
+        issue = bug.get("githubIssue")
+        issue_link = f'[Published GitHub Issue]({issue})\n\n' if issue else ""
         (REPORTS / "bugs" / filename).write_text(
             f'# {bug["title"]}\n\n'
             f'**Requirement** {bug["requirement"]}\n\n'
@@ -162,9 +167,12 @@ def bug_pages():
             f'**Expected** {bug["expected"]}\n\n'
             f'**Observed** {bug["actual"]}\n\n'
             f'**Cases** {", ".join(bug["cases"])}\n\n'
-            f'![Newman execution evidence](../../evidence/{bug["id"]}.png)\n'
+            + issue_link + f'![Newman execution evidence](../../evidence/{bug["id"]}.png)\n'
         )
-        index.append(f'- [{bug["id"]} · {bug["title"]}](bugs/{filename})')
+        item = f'- [{bug["id"]} · {bug["title"]}](bugs/{filename})'
+        if issue:
+            item += f' · [GitHub Issue]({issue})'
+        index.append(item)
     (REPORTS / "BUG-REPORT.md").write_text('\n'.join(index) + '\n')
 
 

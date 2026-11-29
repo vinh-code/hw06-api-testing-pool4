@@ -14,7 +14,8 @@
       "A-08",
       "A-38",
       "A-39"
-    ]
+    ],
+    "githubIssue": "https://github.com/vinh-code/hw06-api-testing-pool4/issues/1"
   },
   {
     "id": "BUG-02",
@@ -28,7 +29,8 @@
       "B-08",
       "B-39",
       "C-37"
-    ]
+    ],
+    "githubIssue": "https://github.com/vinh-code/hw06-api-testing-pool4/issues/2"
   },
   {
     "id": "BUG-03",
@@ -40,7 +42,8 @@
     "cases": [
       "B-04",
       "B-07"
-    ]
+    ],
+    "githubIssue": "https://github.com/vinh-code/hw06-api-testing-pool4/issues/3"
   },
   {
     "id": "BUG-04",
@@ -60,7 +63,8 @@
       "C-29",
       "C-38",
       "C-39"
-    ]
+    ],
+    "githubIssue": "https://github.com/vinh-code/hw06-api-testing-pool4/issues/4"
   },
   {
     "id": "BUG-05",
@@ -71,6 +75,7 @@
     "actual": "HTTP 500. The follow-up list check confirmed that the existing record stayed unchanged.",
     "cases": [
       "C-07"
-    ]
+    ],
+    "githubIssue": "https://github.com/vinh-code/hw06-api-testing-pool4/issues/5"
   }
 ]

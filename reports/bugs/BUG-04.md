@@ -10,4 +10,6 @@
 
 **Cases** C-08, C-13, C-16, C-17, C-21, C-25, C-26, C-29, C-38, C-39
 
+[Published GitHub Issue](https://github.com/vinh-code/hw06-api-testing-pool4/issues/4)
+
 ![Newman execution evidence](../../evidence/BUG-04.png)

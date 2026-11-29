@@ -43,7 +43,7 @@ def render(document, markdown, directory):
 with tempfile.TemporaryDirectory(prefix="hw06-print-") as scratch:
     directory = Path(scratch)
     audit = renderer.render((reports / "AI-AUDIT.md").read_text())
-    for document in ["MAIN-REPORT", "AI-AUDIT", "AI-CRITIQUE-DRAFT"]:
+    for document in ["MAIN-REPORT", "AI-AUDIT", "AI-CRITIQUE"]:
         text = renderer.render((reports / (document + ".md")).read_text())
         if document == "MAIN-REPORT":
             text += '<section class="appendix">' + audit + "</section>"
