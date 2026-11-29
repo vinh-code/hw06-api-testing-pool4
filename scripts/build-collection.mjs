@@ -183,7 +183,7 @@ const collection = (name, items) => ({
     'const studentId = pm.environment.get("studentId");',
     'if (!studentId) throw new Error("Set studentId in the run environment");',
     'pm.request.headers.upsert({ key: "X-Student-Id", value: studentId });',
-    'console.info("Pre-request script:", pm.request.method, pm.request.url.toString(), "X-Student-Id:", pm.request.headers.get("X-Student-Id"));',
+    'console.info("Pre-request script:", pm.request.method, pm.variables.replaceIn(pm.request.url.toString()), "X-Student-Id:", pm.request.headers.get("X-Student-Id"));',
   ])],
   item: items,
 });

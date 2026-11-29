@@ -1,0 +1,47 @@
+name: Newman API testing
+
+on:
+  push:
+    branches: [main, 'ci-demo/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Suite to run against the pinned EShop
+        type: choice
+        options: [ci, full]
+        default: ci
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HW06_OUTPUT: raw-results/actions
+      HW06_DEMO_FAILURE: ${{ startsWith(github.ref_name, 'ci-demo/') && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify exported Postman collection matches the reviewed cases
+        run: npm run build:collection && git diff --exit-code -- postman
+      - name: Run Newman against EShop
+        env:
+          HW06_SUITE: ${{ inputs.suite || 'ci' }}
+        run: node scripts/run.mjs "$HW06_SUITE"
+      - name: Upload Newman HTML and run summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-${{ github.run_id }}
+          path: |
+            raw-results/actions/newman.html
+            raw-results/actions/summary.json
+            raw-results/actions/header-console.txt
+          if-no-files-found: warn

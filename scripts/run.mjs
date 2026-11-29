@@ -119,8 +119,10 @@ try {
   }
   fs.writeFileSync(path.join(output, 'summary.json'), JSON.stringify(result, null, 2) + '\n');
   fs.writeFileSync(path.join(output, 'header-console.txt'), consoleProof.join('\n') + '\n');
-  for (const line of consoleProof.filter((line) => /\/api\/(users\/me|apply-coupon|admin\/coupons)$/.test(line.split(' X-Student-Id:')[0])).slice(0, 3)) {
-    console.log(line);
+  for (const record of [...summaries.values()].filter((item, index, records) => records.findIndex((entry) => entry.pool === item.pool) === index)) {
+    const [method, route] = record.endpoint.split(' ');
+    const line = consoleProof.find((message) => message.startsWith(`Pre-request script: ${method} ${base}${route} X-Student-Id:`));
+    if (line) console.log(line);
   }
   const failed = cases.filter((item) => !item.pass).length;
   console.log(`HW06 | ${mode} | ${cases.length - failed}/${cases.length} cases passing | ${result.requests} requests | ${result.assertions} assertions`);
