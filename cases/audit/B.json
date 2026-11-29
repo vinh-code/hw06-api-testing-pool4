@@ -9,14 +9,14 @@
   {
     "id": "B-02",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 provides the decision rule. To apply a fixed-value coupon above the minimum, assert both numeric amounts, expected [50000, 550000].",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-03",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C3 gives this rule. To reject a fixed coupon one dong below the minimum, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -30,14 +30,14 @@
   {
     "id": "B-05",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C3 provides the decision rule. To accept a fixed coupon one dong above the minimum, assert both numeric amounts, expected [50000, 450001].",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-06",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C3 gives this rule. To reject a percent coupon one dong below its minimum, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -51,119 +51,119 @@
   {
     "id": "B-08",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 provides the decision rule. To apply the percent formula to another round total, assert both numeric amounts, expected [31000, 279000].",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-09",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 provides the decision rule. To keep a fixed discount unchanged when the total increases, assert both numeric amounts, expected [50000, 750000].",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-10",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1 gives this rule. To reject a code that does not exist, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-11",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1 gives this rule. To reject an inactive coupon even with a qualifying total, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-12",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C2 gives this rule. To reject an expired coupon with a qualifying total, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-13",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1; API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1; API 5.1 gives this rule. To reject a missing code field, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-14",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1 gives this rule. To reject an empty code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-15",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1 gives this rule. To reject a whitespace-only code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-16",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C1 gives this rule. To reject a null code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-17",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as a code, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-18",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an array as a code, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-19",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a number as a code, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-20",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a missing total, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-21",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a null total, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-22",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C3 gives this rule. To reject a zero total below the minimum, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-23",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C3 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C3 gives this rule. To reject a negative total below the minimum, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-24",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a nonnumeric total, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -187,14 +187,14 @@
   {
     "id": "B-26",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a boolean total, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-27",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as a total, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -235,7 +235,7 @@
   {
     "id": "B-32",
     "draftStatus": "VALID",
-    "reviewReason": "FR-09 C5 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-09 C5 provides the decision rule. To accept valid coupon with zero previous usage and cap of two, assert both numeric amounts, expected [100000, 500000].",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -251,14 +251,14 @@
   {
     "id": "B-34",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The body is syntactically incomplete JSON. A 4xx verifies that the parser rejects it before normal processing.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "B-35",
     "draftStatus": "VALID",
-    "reviewReason": "API 5.1 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "API 5.1 provides the decision rule. To return numeric discount and final amounts on success, assert both numeric amounts, expected [50000, 650000].",
     "correction": {},
     "reviewer": "Codex"
   }

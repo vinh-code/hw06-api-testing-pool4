@@ -2,21 +2,21 @@
   {
     "id": "A-01",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To update all profile fields, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-02",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept ten digits with leading zero, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-03",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept eleven digits with leading zero, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -33,7 +33,7 @@
   {
     "id": "A-05",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject a twelve-digit phone, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -50,112 +50,112 @@
   {
     "id": "A-07",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject an eleven-digit phone that does not begin with zero, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-08",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject letters inside a phone, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-09",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject embedded phone spacing, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-10",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject leading plus sign, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-11",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject a phone represented as a number, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-12",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject a phone represented as a boolean, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-13",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject a phone represented as an object, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-14",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-04 gives this rule. To reject a phone with non-ASCII numerals, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-15",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept a name with Vietnamese diacritics, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-16",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept a hyphenated name, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-17",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept an apostrophe in a normal name, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-18",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as a name, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-19",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an array as a name, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-20",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a boolean as a name, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-21",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a numeric name, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-22",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept an address with punctuation and unit number, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -174,49 +174,49 @@
   {
     "id": "A-24",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an array as an address, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-25",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as an address, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-26",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a boolean as an address, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-27",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a numeric address, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-28",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To reject a profile update when authorization is missing, keep body data valid and vary only bearer authentication. SEC-02 allows a denial check without assuming a single status.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-29",
     "draftStatus": "VALID",
-    "reviewReason": "SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To reject a profile update with an invalid token, keep body data valid and vary only bearer authentication. SEC-02 allows a denial check without assuming a single status.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-30",
     "draftStatus": "VALID",
-    "reviewReason": "API 2.2 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The body is syntactically incomplete JSON. A 4xx verifies that the parser rejects it before normal processing.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -232,21 +232,21 @@
   {
     "id": "A-32",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To preserve the account email across a profile update, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-33",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04; SEC-06 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To keep the user role after a routine profile update, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "A-34",
     "draftStatus": "VALID",
-    "reviewReason": "FR-04 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To persist the second update for the same account, keep the remaining profile inputs valid. FR-04 and API 2.2 support an ordinary update and the case checks its documented effect where a read-back is needed.",
     "correction": {},
     "reviewer": "Codex"
   },

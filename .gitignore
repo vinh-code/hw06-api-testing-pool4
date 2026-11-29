@@ -3,3 +3,4 @@ node_modules/
 raw-results/
 *.sqlite
 .playwright-cli/
+output/

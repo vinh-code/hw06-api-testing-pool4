@@ -11,35 +11,35 @@
   {
     "id": "C-02",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To create a percent coupon with valid fields, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-03",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept zero as the minimum order amount, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-04",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept one as the usage limit, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-05",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept a second permitted use, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-06",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept the smallest positive integer discount, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -56,126 +56,126 @@
   {
     "id": "C-08",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a missing code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-09",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject an empty code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-10",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject null as a coupon code, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-11",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a numeric coupon code, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-12",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as coupon code, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-13",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject an unknown discount type, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-14",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject missing type, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-15",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject null discount type, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-16",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject zero discount value, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-17",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a negative discount value, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-18",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a missing discount value, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-19",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a nonnumeric discount value, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-20",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject an object as a discount value, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-21",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a negative minimum order amount, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-22",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a missing minimum order amount, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-23",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a nonnumeric minimum order amount, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-24",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To accept a minimum order amount just above zero, create a unique coupon with remaining fields held valid. FR-17 supports this input and the case accepts a successful JSON acknowledgment.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-25",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a zero usage limit, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -189,28 +189,28 @@
   {
     "id": "C-27",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a missing usage limit, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-28",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The request example indicates the input representation. To reject a nonnumeric usage limit, expect 4xx under the stated strict input-type assumption.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-29",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject missing expiration date, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-30",
     "draftStatus": "VALID",
-    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "FR-17 gives this rule. To reject a missing expiration value represented by null, vary only the tested field or fixture and expect 4xx.",
     "correction": {},
     "reviewer": "Codex"
   },
@@ -224,21 +224,21 @@
   {
     "id": "C-32",
     "draftStatus": "VALID",
-    "reviewReason": "FR-12; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To reject coupon creation without authorization, keep body data valid and vary only bearer authentication. SEC-02 allows a denial check without assuming a single status.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-33",
     "draftStatus": "VALID",
-    "reviewReason": "FR-12; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "To reject coupon creation with an invalid token, keep body data valid and vary only bearer authentication. SEC-02 allows a denial check without assuming a single status.",
     "correction": {},
     "reviewer": "Codex"
   },
   {
     "id": "C-34",
     "draftStatus": "VALID",
-    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "reviewReason": "The body is syntactically incomplete JSON. A 4xx verifies that the parser rejects it before normal processing.",
     "correction": {},
     "reviewer": "Codex"
   },

@@ -1,0 +1,1934 @@
+{
+  "mode": "ci",
+  "build": "CI reference patch",
+  "base": "http://127.0.0.1:3000",
+  "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "studentId": "23120202",
+  "ranAt": "2026-11-29T05:45:05.613Z",
+  "cases": [
+    {
+      "id": "A-01",
+      "pool": "A",
+      "title": "Update all profile fields",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-01 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-01 | Compare persisted profile fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-02",
+      "pool": "A",
+      "title": "Accept ten digits with leading zero",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-02 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-03",
+      "pool": "A",
+      "title": "Accept eleven digits with leading zero",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-03 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-04",
+      "pool": "A",
+      "title": "Reject a nine-digit phone",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-04 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-04 | request rejected",
+          "pass": true
+        },
+        {
+          "label": "A-04 | Verify rejected request had no side effect",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-05",
+      "pool": "A",
+      "title": "Reject a twelve-digit phone",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-05 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-06",
+      "pool": "A",
+      "title": "Reject a ten-digit phone that does not begin with zero",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-06 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-06 | request rejected",
+          "pass": true
+        },
+        {
+          "label": "A-06 | Verify rejected request had no side effect",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-07",
+      "pool": "A",
+      "title": "Reject an eleven-digit phone that does not begin with zero",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-07 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-08",
+      "pool": "A",
+      "title": "Reject letters inside a phone",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-08 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-09",
+      "pool": "A",
+      "title": "Reject embedded phone spacing",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-09 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-10",
+      "pool": "A",
+      "title": "Reject leading plus sign",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-10 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-11",
+      "pool": "A",
+      "title": "Reject a phone represented as a number",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-11 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-12",
+      "pool": "A",
+      "title": "Reject a phone represented as a boolean",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-12 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-13",
+      "pool": "A",
+      "title": "Reject a phone represented as an object",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-13 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-14",
+      "pool": "A",
+      "title": "Reject a phone with non-ASCII numerals",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-14 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-15",
+      "pool": "A",
+      "title": "Accept a name with Vietnamese diacritics",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-15 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-16",
+      "pool": "A",
+      "title": "Accept a hyphenated name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-16 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-17",
+      "pool": "A",
+      "title": "Accept an apostrophe in a normal name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-17 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-18",
+      "pool": "A",
+      "title": "Reject an object as a name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-18 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-19",
+      "pool": "A",
+      "title": "Reject an array as a name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-19 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-20",
+      "pool": "A",
+      "title": "Reject a boolean as a name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-20 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-21",
+      "pool": "A",
+      "title": "Reject a numeric name",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-21 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-22",
+      "pool": "A",
+      "title": "Accept an address with punctuation and unit number",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-22 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-22 | Compare persisted profile fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-23",
+      "pool": "A",
+      "title": "Accept an ordinary Unicode address",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-23 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-24",
+      "pool": "A",
+      "title": "Reject an array as an address",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-24 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-25",
+      "pool": "A",
+      "title": "Reject an object as an address",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-25 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-26",
+      "pool": "A",
+      "title": "Reject a boolean as an address",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-26 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-27",
+      "pool": "A",
+      "title": "Reject a numeric address",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-27 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-28",
+      "pool": "A",
+      "title": "Reject a profile update when authorization is missing",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-28 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 401,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-29",
+      "pool": "A",
+      "title": "Reject a profile update with an invalid token",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-29 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 403,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-30",
+      "pool": "A",
+      "title": "Reject malformed JSON on an authenticated update",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-30 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-31",
+      "pool": "A",
+      "title": "Return a successful JSON acknowledgment",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-31 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-32",
+      "pool": "A",
+      "title": "Preserve the account email across a profile update",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-32 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-32 | Verify unchanged account identity",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-33",
+      "pool": "A",
+      "title": "Keep the user role after a routine profile update",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-33 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-33 | Verify unchanged account identity",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-34",
+      "pool": "A",
+      "title": "Persist the second update for the same account",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-34 | initial update succeeds",
+          "pass": true
+        },
+        {
+          "label": "A-34 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-34 | Compare persisted profile fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-35",
+      "pool": "A",
+      "title": "An admin editing their own profile retains the admin role",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-35 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-35 | Verify unchanged account identity",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-01",
+      "pool": "B",
+      "title": "Apply a known percentage coupon",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-01 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-01 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 450000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-02",
+      "pool": "B",
+      "title": "Apply a fixed-value coupon above the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-02 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-02 | calculate documented amounts",
+          "pass": false,
+          "detail": "expected 50000 to deeply equal 50001"
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 550000
+      },
+      "pass": false
+    },
+    {
+      "id": "B-03",
+      "pool": "B",
+      "title": "Reject a fixed coupon one dong below the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-03 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-04",
+      "pool": "B",
+      "title": "Accept a fixed coupon exactly at the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-04 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-04 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 450000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-05",
+      "pool": "B",
+      "title": "Accept a fixed coupon one dong above the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-05 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-05 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 450001
+      },
+      "pass": true
+    },
+    {
+      "id": "B-06",
+      "pool": "B",
+      "title": "Reject a percent coupon one dong below its minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-06 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-07",
+      "pool": "B",
+      "title": "Accept a percent coupon exactly at its minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-07 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-07 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 30000,
+        "final_amount": 270000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-08",
+      "pool": "B",
+      "title": "Apply the percent formula to another round total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-08 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-08 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 31000,
+        "final_amount": 279000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-09",
+      "pool": "B",
+      "title": "Keep a fixed discount unchanged when the total increases",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-09 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-09 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 750000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-10",
+      "pool": "B",
+      "title": "Reject a code that does not exist",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-10 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 404,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-11",
+      "pool": "B",
+      "title": "Reject an inactive coupon even with a qualifying total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-11 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 404,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-12",
+      "pool": "B",
+      "title": "Reject an expired coupon with a qualifying total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-12 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-13",
+      "pool": "B",
+      "title": "Reject a missing code field",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-13 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-14",
+      "pool": "B",
+      "title": "Reject an empty code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-14 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-15",
+      "pool": "B",
+      "title": "Reject a whitespace-only code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-15 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-16",
+      "pool": "B",
+      "title": "Reject a null code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-16 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-17",
+      "pool": "B",
+      "title": "Reject an object as a code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-17 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-18",
+      "pool": "B",
+      "title": "Reject an array as a code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-18 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-19",
+      "pool": "B",
+      "title": "Reject a number as a code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-19 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-20",
+      "pool": "B",
+      "title": "Reject a missing total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-20 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-21",
+      "pool": "B",
+      "title": "Reject a null total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-21 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-22",
+      "pool": "B",
+      "title": "Reject a zero total below the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-22 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-23",
+      "pool": "B",
+      "title": "Reject a negative total below the minimum",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-23 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-24",
+      "pool": "B",
+      "title": "Reject a nonnumeric total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-24 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-25",
+      "pool": "B",
+      "title": "Accept a numeric total of 650000",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-25 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-25 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 600000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-26",
+      "pool": "B",
+      "title": "Reject a boolean total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-26 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-27",
+      "pool": "B",
+      "title": "Reject an object as a total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-27 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-28",
+      "pool": "B",
+      "title": "Reject an array as a total",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-28 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-29",
+      "pool": "B",
+      "title": "Accept remaining usage when one of two uses was recorded",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-29 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-29 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 100000,
+        "final_amount": 500000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-30",
+      "pool": "B",
+      "title": "Reject when two of two uses were recorded",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-30 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-31",
+      "pool": "B",
+      "title": "Reject when historical usage is already above the limit",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-31 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-32",
+      "pool": "B",
+      "title": "Accept valid coupon with zero previous usage and cap of two",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-32 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-32 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 100000,
+        "final_amount": 500000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-33",
+      "pool": "B",
+      "title": "Reject a recently deleted code",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-33 | create temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "B-33 | remove temporary coupon",
+          "pass": true
+        },
+        {
+          "label": "B-33 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 404,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-34",
+      "pool": "B",
+      "title": "Reject a request with malformed JSON",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-34 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/apply-coupon"
+      },
+      "pass": true
+    },
+    {
+      "id": "B-35",
+      "pool": "B",
+      "title": "Return numeric discount and final amounts on success",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-35 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-35 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 650000
+      },
+      "pass": true
+    },
+    {
+      "id": "C-01",
+      "pool": "C",
+      "title": "Create a fixed coupon with valid fields",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-01 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-01 | created coupon returns expected totals",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-02",
+      "pool": "C",
+      "title": "Create a percent coupon with valid fields",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-02 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-03",
+      "pool": "C",
+      "title": "Accept zero as the minimum order amount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-03 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-04",
+      "pool": "C",
+      "title": "Accept one as the usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-04 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-05",
+      "pool": "C",
+      "title": "Accept a second permitted use",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-05 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-06",
+      "pool": "C",
+      "title": "Accept the smallest positive integer discount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-06 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-07",
+      "pool": "C",
+      "title": "Reject a code already assigned to another coupon",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-07 | capture seeded coupon",
+          "pass": true
+        },
+        {
+          "label": "C-07 | request rejected",
+          "pass": true
+        },
+        {
+          "label": "C-07 | verify persisted coupon records",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 409,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-08",
+      "pool": "C",
+      "title": "Reject a missing code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-08 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-09",
+      "pool": "C",
+      "title": "Reject an empty code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-09 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-10",
+      "pool": "C",
+      "title": "Reject null as a coupon code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-10 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-11",
+      "pool": "C",
+      "title": "Reject a numeric coupon code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-11 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-12",
+      "pool": "C",
+      "title": "Reject an object as coupon code",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-12 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-13",
+      "pool": "C",
+      "title": "Reject an unknown discount type",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-13 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-14",
+      "pool": "C",
+      "title": "Reject missing type",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-14 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-15",
+      "pool": "C",
+      "title": "Reject null discount type",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-15 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-16",
+      "pool": "C",
+      "title": "Reject zero discount value",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-16 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-17",
+      "pool": "C",
+      "title": "Reject a negative discount value",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-17 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-18",
+      "pool": "C",
+      "title": "Reject a missing discount value",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-18 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-19",
+      "pool": "C",
+      "title": "Reject a nonnumeric discount value",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-19 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-20",
+      "pool": "C",
+      "title": "Reject an object as a discount value",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-20 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-21",
+      "pool": "C",
+      "title": "Reject a negative minimum order amount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-21 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-22",
+      "pool": "C",
+      "title": "Reject a missing minimum order amount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-22 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-23",
+      "pool": "C",
+      "title": "Reject a nonnumeric minimum order amount",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-23 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-24",
+      "pool": "C",
+      "title": "Accept a minimum order amount just above zero",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-24 | HTTP success and JSON response",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-25",
+      "pool": "C",
+      "title": "Reject a zero usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-25 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-26",
+      "pool": "C",
+      "title": "Reject a negative usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-26 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-27",
+      "pool": "C",
+      "title": "Reject a missing usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-27 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-28",
+      "pool": "C",
+      "title": "Reject a nonnumeric usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-28 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-29",
+      "pool": "C",
+      "title": "Reject missing expiration date",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-29 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-30",
+      "pool": "C",
+      "title": "Reject a missing expiration value represented by null",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-30 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-31",
+      "pool": "C",
+      "title": "Reject a malformed calendar date",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-31 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-32",
+      "pool": "C",
+      "title": "Reject coupon creation without authorization",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-32 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 401,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-33",
+      "pool": "C",
+      "title": "Reject coupon creation with an invalid token",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-33 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 403,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-34",
+      "pool": "C",
+      "title": "Reject malformed JSON from an authenticated admin",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-34 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-35",
+      "pool": "C",
+      "title": "Expose the newly created code in the admin list",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-35 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-35 | verify persisted coupon records",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    }
+  ],
+  "requests": 124,
+  "assertions": 135,
+  "engineFailures": 1,
+  "fixtureFailures": []
+}
