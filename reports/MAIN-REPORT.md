@@ -1,0 +1,41 @@
+# HW06 API Testing — Pool 4
+
+**Student ID** 23120202  
+**SUT** EShop revision `85af3ba875c88283615e22cb108f13e2fccaf0e9`  
+**Execution host** `http://127.0.0.1:3000`  
+**Execution tool** Postman Collection v2.1, Newman and htmlextra
+
+| Pool | Requirement | Operation | Generated | Student added | Executed | Passed | Failed |
+|---|---|---|---:|---:|---:|---:|---:|
+| A | FR-04 | PUT /api/users/me | 35 | 0 | 35 | 16 | 19 |
+| B | FR-09 | POST /api/apply-coupon | 35 | 0 | 35 | 30 | 5 |
+| C | FR-17 | POST /api/admin/coupons | 35 | 0 | 35 | 11 | 24 |
+| Total | | | 105 | 0 | 105 | 57 | 48 |
+
+## Specification and test process
+
+1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. Additional authorization cases remain open for the student's review.
+2. Generate focused case drafts by operation. Pool A covers phone partitions, profile fields and persistence. Pool B covers all five coupon conditions in the test design and exercises arithmetic, threshold boundaries, recorded usage, active state and response amounts. Pool C covers coupon field partitions, uniqueness, authorization handling and create-to-apply behavior.
+3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The user must independently review the cases. Add independently authored cases in the review worksheets and integrate them before the final run.
+4. Run the reviewed AI cases against an isolated copy of EShop. Setup obtains separate seeded user and admin sessions. Each run resets the demo database and inserts controlled usage histories for applicable tests. The collection-level pre-request script upserts `X-Student-Id` and logs the observed header before every request.
+5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 124 requests and 135 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
+
+## Test oracle
+
+Successful operations expect a 2xx response and a JSON object. Invalid business input is treated as a client error and access denial accepts 401 or 403. Exact statuses are kept flexible where the EShop documentation is silent. Pool B checks both documented monetary fields, their number types and their exact values in integer-valued examples. Where request types are inferred from examples, those results need a contract decision before being reported as requirements defects.
+
+## Postman and Newman features used
+
+Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. The run did not use a monitor or mock server.
+
+## Findings and evidence
+
+Five business defects were confirmed from the contract suite. Details, associated cases and the expected/observed results are in the [bug report](BUG-REPORT.md). Full run [HTML](runs/full/newman.html), [summary](runs/full/summary.json), and [header console transcript](runs/full/header-console.txt). The demo target uses synthetic fixture accounts and data.
+
+## CI/CD and deliverables
+
+See the [CI/CD report](CI-CD.md) for the two local runs of the CI runner, the 25-case regression selection, and the distinction between regression and full contract results. [Test cases and summary workbook](TEST-CASES.xlsx) includes the case matrix, AI review status, expected and observed behavior and per-pool counts.
+
+## Appendix — AI Audit
+
+The companion [AI Audit](AI-AUDIT.md) records the user prompts, dates, AI responses, and generated artifacts. [AI Critique draft](AI-CRITIQUE-DRAFT.md) is available for the student's review. [Generator pseudocode](../design/generator-pseudocode.md) is a draft for the student's design.
