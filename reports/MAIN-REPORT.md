@@ -5,20 +5,20 @@
 **Execution host** `http://127.0.0.1:3000`  
 **Execution tool** Postman Collection v2.1, Newman and htmlextra
 
-| Pool | Requirement | Operation | Initial AI cases | AI-assisted extensions | Executed | Passed | Failed |
-|---|---|---|---:|---:|---:|---:|---:|
-| A | FR-04 | PUT /api/users/me | 35 | 5 | 40 | 19 | 21 |
-| B | FR-09 | POST /api/apply-coupon | 35 | 5 | 40 | 34 | 6 |
-| C | FR-17 | POST /api/admin/coupons | 35 | 5 | 40 | 13 | 27 |
-| Total | | | 105 | 15 | 120 | 66 | 54 |
+| Pool | Requirement | Operation | Initial AI cases | AI-assisted extensions | Student Newman cases | Executed | Passed | Failed |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| A | FR-04 | PUT /api/users/me | 35 | 5 | 4 | 44 | 21 | 23 |
+| B | FR-09 | POST /api/apply-coupon | 35 | 5 | 2 | 42 | 36 | 6 |
+| C | FR-17 | POST /api/admin/coupons | 35 | 5 | 4 | 44 | 14 | 30 |
+| Total | | | 105 | 15 | 10 | 130 | 71 | 59 |
 
 ## Specification and test process
 
-1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. A [defensive source review](SECURITY-REVIEW.md) records five student-selected security checks and their corresponding access-control findings, separately from the 120 Newman verdicts.
+1. Use the API specification for operations, data types illustrated in examples and documented outputs. Use the EShop requirements for phone rules, coupon conditions and roles. Relevant security checks in this run include missing or invalid authorization on protected operations and reading back account identity after normal profile updates. A [defensive source review](SECURITY-REVIEW.md) records five student-selected security checks and their executed results on the patched reference controls. The Newman count excludes these in-process checks.
 2. Generate focused case drafts by operation. Pool A covers phone partitions, profile fields and persistence. Pool B exercises four coupon conditions and covers arithmetic, threshold boundaries, recorded usage, active state and response amounts. Pool C covers coupon field partitions, uniqueness, authorization handling and create-to-apply behavior.
 3. Audit each draft against the specification. The JSON records contain the AI's initial decision and adjustments. The student confirmed reviewing the baseline suite. The 15 [AI-assisted extensions](EXTENSIONS.md) address gaps in the initial drafts, with the missing coverage recorded for each case. Their provenance is recorded in the AI Audit. The written assignment describes independent authorship for this portion.
 4. Run the reviewed AI cases against an isolated copy of EShop. Setup obtains separate seeded user and admin sessions. Each run resets the demo database and inserts controlled usage histories for applicable tests. The collection-level pre-request script upserts `X-Student-Id` and logs the observed header before every request.
-5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 156 requests and 169 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
+5. Read Newman output at case level. A case can include preparation and a follow-up request, and can have multiple assertions. A case passes when the target request executed and all of its assertions passed. The full suite ran 175 requests and 192 assertions. Group repeated manifestations into business defects and keep input-type assumptions separate from confirmed requirements.
 
 ## Test oracle
 
@@ -26,11 +26,11 @@ Successful operations expect a 2xx response and a JSON object. Invalid business 
 
 ## Postman and Newman features used
 
-Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. A separate collection uses three [CSV iterations](../postman/coupon-boundaries.csv) around the BIGBUY minimum. Newman ran the same parameterized request with each row. The [data-driven run](runs/data/newman.html) independently confirmed a failure at the exact minimum. These iterations are outside the 120-case count. Monitors and mock servers were outside this local run.
+Postman Collection v2.1 folders for pools and case steps, environment variables, collection variables for tokens and extracted identifiers, collection-level pre-request scripts, JSON bodies, per-request assertions and multi-request verification. Newman executes all folders against the local environment and generates HTML and machine-readable summaries. A separate collection uses three [CSV iterations](../postman/coupon-boundaries.csv) around the BIGBUY minimum. Newman ran the same parameterized request with each row. The [data-driven run](runs/data/newman.html) independently confirmed a failure at the exact minimum. These iterations are outside the 130-case count. Monitors and mock servers were outside this local run.
 
 ## Findings and evidence
 
-Five groups of business defects were confirmed from the contract suite. The 15 extensions contain nine passes and six failures. These six failures map to the existing phone validation, percent calculation and coupon input validation groups. Details, associated cases and the expected/observed results are in the [bug report](BUG-REPORT.md). The console screenshot shows the pre-request hook for each primary API.
+Five groups of business defects were confirmed from the contract suite. The 15 extensions contain nine passes and six failures. These six failures map to the existing phone validation, percent calculation and coupon input validation groups. Details, associated cases and the expected/observed results are in the [bug report](BUG-REPORT.md). Five of the ten student-provided Newman cases failed on the original EShop and passed on the reference patch. The [student validation findings](STUDENT-VALIDATION-FINDINGS.md) record the affected cases and oracle. The console screenshot shows the pre-request hook for each primary API.
 
 ![Header console evidence](../evidence/header-console.png)
 

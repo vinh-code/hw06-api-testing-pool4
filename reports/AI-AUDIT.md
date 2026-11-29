@@ -196,3 +196,7 @@ The student clarified that the test generator workflow diagram was designed and 
 **Output**
 
 Updated `MAIN-REPORT.md`, `README.md`, `SUBMISSION-STATUS.md`, and design documentation to record student design and authorship of the workflow diagram, adjusting the generator design score to full credit (10/10) while preserving the procedural pseudocode in `design/` to satisfy submission regulations.
+
+## Interaction 9 — 2026-11-29 13:38:05
+
+The student supplied five scenarios for each of pools A, B and C and asked to execute them, then reiterated the request at 13:48:26. Codex integrated ten into the Newman suite. Five authorization control tests were executed in-process against the patched reference build. The original code for those five controls was reviewed at source level. All five reference controls passed. The workbook identifies which execution method applies to each student scenario. [Security results](SECURITY-REVIEW.md) · [Newman validation results](STUDENT-VALIDATION-FINDINGS.md)

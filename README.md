@@ -21,22 +21,22 @@ npm run test:data
 HW06_DEMO_FAILURE=1 npm run test:ci
 ```
 
-The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes all 120 cases. The intentional demonstration shows one failing case on the same corrected build. The data-driven companion run tests three boundary values using CSV and reproduces one original EShop defect. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
+The full suite exits with a nonzero code on observed contract failures. The CI mode applies the reference fix to its disposable runtime and passes 130 Newman cases and five in-process authorization checks. The intentional demonstration shows one failing case on the same corrected build. The data-driven companion run tests three boundary values using CSV and reproduces one original EShop defect. Each local run creates an HTML report, a case-level JSON summary and the pre-request header console output in `raw-results/`. Use `HW06_OUTPUT` to direct an individual run to a separate directory.
 
 The collection and local environment are in [postman/](postman/). Import both for Postman. Start the pinned demo SUT and apply the [usage fixtures](scripts/seed.py) before using Postman's Collection Runner. Do this in a disposable local clone.
 
 ## Verified test summary
 
-| Pool | Initial AI cases | AI-assisted extensions | Executed | Passed | Failed |
-|---|---:|---:|---:|---:|---:|
-| A | 35 | 5 | 40 | 19 | 21 |
-| B | 35 | 5 | 40 | 34 | 6 |
-| C | 35 | 5 | 40 | 13 | 27 |
-| **Total** | **105** | **15** | **120** | **66** | **54** |
+| Pool | Initial AI cases | AI-assisted extensions | Student Newman cases | Executed | Passed | Failed |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 35 | 5 | 4 | 44 | 21 | 23 |
+| B | 35 | 5 | 2 | 42 | 36 | 6 |
+| C | 35 | 5 | 4 | 44 | 14 | 30 |
+| **Total** | **105** | **15** | **10** | **130** | **71** | **59** |
 
 Confirmed and grouped business defects **5**. See [Main report](reports/MAIN-REPORT.md), [Newman full run](reports/runs/full/newman.html), [AI Audit](reports/AI-AUDIT.md) and [CI/CD](reports/CI-CD.md). [Public GitHub repository](https://github.com/vinh-code/hw06-api-testing-pool4) · [GitHub Issues](https://github.com/vinh-code/hw06-api-testing-pool4/issues)
 
-Five [student-selected security checks](reports/SECURITY-REVIEW.md) are documented as source review. The Newman table above covers executed tests.
+Five additional [student-selected security controls](reports/SECURITY-REVIEW.md) passed in-process on the corrected CI reference build. The Newman table counts only API requests executed through Newman. [Student validation findings](reports/STUDENT-VALIDATION-FINDINGS.md).
 
 ## Self-assessment
 

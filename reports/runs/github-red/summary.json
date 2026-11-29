@@ -4,7 +4,7 @@
   "base": "http://127.0.0.1:3000",
   "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
   "studentId": "23120202",
-  "ranAt": "2026-11-29T05:59:53.134Z",
+  "ranAt": "2026-11-29T06:50:18.204Z",
   "cases": [
     {
       "id": "A-01",
@@ -749,6 +749,102 @@
         },
         {
           "label": "A-40 | Compare persisted profile fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-H02",
+      "pool": "A",
+      "title": "Reject an explicit null name without changing the profile",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-H02 | restore valid profile fixture",
+          "pass": true
+        },
+        {
+          "label": "A-H02 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-H02 | request rejected",
+          "pass": true
+        },
+        {
+          "label": "A-H02 | Verify another or unchanged profile",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-H03",
+      "pool": "A",
+      "title": "Reject an explicit null shipping address without changing the profile",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-H03 | restore valid profile fixture",
+          "pass": true
+        },
+        {
+          "label": "A-H03 | Capture original profile fields",
+          "pass": true
+        },
+        {
+          "label": "A-H03 | request rejected",
+          "pass": true
+        },
+        {
+          "label": "A-H03 | Verify another or unchanged profile",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-H04",
+      "pool": "A",
+      "title": "Reject a structurally valid token with an invalid signature",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-H04 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 403,
+        "url": "http://127.0.0.1:3000/api/users/me"
+      },
+      "pass": true
+    },
+    {
+      "id": "A-H05",
+      "pool": "A",
+      "title": "Read back profile types and keep the original account ID",
+      "endpoint": "PUT /api/users/me",
+      "assertions": [
+        {
+          "label": "A-H05 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "A-H05 | Read back the profile schema",
           "pass": true
         }
       ],
@@ -1546,6 +1642,60 @@
       "pass": true
     },
     {
+      "id": "B-H04",
+      "pool": "B",
+      "title": "Validate the complete successful coupon envelope",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-H04 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-H04 | calculate documented amounts",
+          "pass": true
+        },
+        {
+          "label": "B-H04 | check coupon response fields",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 550000
+      },
+      "pass": true
+    },
+    {
+      "id": "B-H05",
+      "pool": "B",
+      "title": "Preview the same unused coupon twice without spending its usage",
+      "endpoint": "POST /api/apply-coupon",
+      "assertions": [
+        {
+          "label": "B-H05 | first preview succeeds",
+          "pass": true
+        },
+        {
+          "label": "B-H05 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "B-H05 | calculate documented amounts",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/apply-coupon",
+        "discount_amount": 50000,
+        "final_amount": 550000
+      },
+      "pass": true
+    },
+    {
       "id": "C-01",
       "pool": "C",
       "title": "Create a fixed coupon with valid fields",
@@ -2260,11 +2410,87 @@
         "url": "http://127.0.0.1:3000/api/admin/coupons"
       },
       "pass": true
+    },
+    {
+      "id": "C-H02",
+      "pool": "C",
+      "title": "Reject a fractional per-user usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-H02 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-H03",
+      "pool": "C",
+      "title": "Reject a well-formed date string that is not a calendar date",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-H03 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-H04",
+      "pool": "C",
+      "title": "Reject an explicit null per-user usage limit",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-H04 | request rejected",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 400,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-H05",
+      "pool": "C",
+      "title": "Read back every field of a newly created coupon",
+      "endpoint": "POST /api/admin/coupons",
+      "assertions": [
+        {
+          "label": "C-H05 | HTTP success and JSON response",
+          "pass": true
+        },
+        {
+          "label": "C-H05 | check creation response fields",
+          "pass": true
+        },
+        {
+          "label": "C-H05 | correct coupon fields persisted",
+          "pass": true
+        }
+      ],
+      "observed": {
+        "status": 200,
+        "url": "http://127.0.0.1:3000/api/admin/coupons"
+      },
+      "pass": true
     }
   ],
   "iterations": 1,
-  "requests": 156,
-  "assertions": 169,
+  "requests": 175,
+  "assertions": 192,
   "engineFailures": 1,
   "fixtureFailures": []
 }

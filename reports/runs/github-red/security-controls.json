@@ -1,0 +1,31 @@
+{
+  "build": "CI reference patch",
+  "mode": "in-process",
+  "cases": [
+    {
+      "id": "A-H01",
+      "control": "Profile persistence writes only the three allowed fields for the authenticated account",
+      "pass": true
+    },
+    {
+      "id": "B-H01",
+      "control": "The registered coupon authentication guard stops an anonymous context",
+      "pass": true
+    },
+    {
+      "id": "B-H02",
+      "control": "A rejected credential stops in the registered coupon authentication guard",
+      "pass": true
+    },
+    {
+      "id": "B-H03",
+      "control": "Coupon quota lookup binds to the authenticated account and rejects an exhausted limit",
+      "pass": true
+    },
+    {
+      "id": "C-H01",
+      "control": "Coupon creation rejects a regular account before reading input or writing state",
+      "pass": true
+    }
+  ]
+}
