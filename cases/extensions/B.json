@@ -1,0 +1,69 @@
+[
+  {
+    "id": "B-36",
+    "title": "Usage exhaustion for one account does not affect a second account",
+    "basis": "FR-09 C5",
+    "expect": "discount",
+    "patch": {
+      "code": "HW06-EXHAUSTED",
+      "user_id": "{{adminId}}"
+    },
+    "whyMissed": "The seed-based draft varied usage for one account only. It did not test per-account isolation at the exhausted boundary.",
+    "auth": "admin",
+    "amounts": [
+      100000,
+      500000
+    ],
+    "fixture": "The regular account has two uses, the admin account has zero"
+  },
+  {
+    "id": "B-37",
+    "title": "Reject a coupon whose UTC expiration date is today",
+    "basis": "FR-09 C2",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-EXPIRES-TODAY"
+    },
+    "whyMissed": "The draft tested a date years in the past and missed equality at the documented date boundary.",
+    "fixture": "Expiry equals the UTC calendar date of execution"
+  },
+  {
+    "id": "B-38",
+    "title": "Apply before first use and reject after recording that use",
+    "basis": "FR-09 C5",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-LIVE-USAGE"
+    },
+    "whyMissed": "The draft seeded separate before and after histories. It did not verify the actual transition on the same account and coupon.",
+    "before": "recordUsage",
+    "fixture": "Active one-use coupon with no recorded uses"
+  },
+  {
+    "id": "B-39",
+    "title": "Calculate a 12 percent discount on an eligible order",
+    "basis": "FR-09; API 5.1",
+    "expect": "discount",
+    "patch": {
+      "code": "HW06-PERCENT12",
+      "total_amount": 125000
+    },
+    "whyMissed": "Both original percentage tests used SAVE10. A separate rate and amount exercise the general formula instead of a single fixture value.",
+    "amounts": [
+      15000,
+      110000
+    ],
+    "fixture": "Active 12 percent coupon with minimum 100000"
+  },
+  {
+    "id": "B-40",
+    "title": "A coupon successfully applied before deletion is unavailable afterward",
+    "basis": "FR-09 C1; FR-17",
+    "expect": "reject",
+    "patch": {
+      "code": "HW06-APPLY-THEN-DELETE"
+    },
+    "whyMissed": "The deletion case checked only the aftermath. It did not establish that the same code was usable immediately before it was deleted.",
+    "before": "applyThenDelete"
+  }
+]
