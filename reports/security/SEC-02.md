@@ -9,3 +9,5 @@
 [GitHub Actions evidence](https://github.com/vinh-code/hw06-api-testing-pool4/actions/runs/46235249332)
 
 ![Verified CI reference controls](../../evidence/SEC-02-reference.png)
+
+[Published GitHub Issue](https://github.com/vinh-code/hw06-api-testing-pool4/issues/7)

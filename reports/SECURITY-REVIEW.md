@@ -20,3 +20,9 @@ The student selected the five security checks below for additional coverage. The
 | C-H01 (C-SEC-01) | The suite tests missing and invalid credentials on the admin route. | The route validates credentials and omits the role gate. | Require the admin role before changing coupon state. |
 
 The five runtime control checks passed on the corrected reference build. The original build was reviewed at source level for these controls. [Reference control results](runs/ci-green/security-controls.json) · [In-process check implementation](../scripts/check-reference-controls.mjs). The 130 Newman cases and five published business issue reports use their own runtime evidence. [Pinned EShop source](https://github.com/ttbhanh/eshop-sut/blob/85af3ba/backend/server.js) · [CI reference correction](../patches/ci-reference-contract.patch)
+
+## Published defensive follow-ups
+
+- [SEC-06](https://github.com/vinh-code/hw06-api-testing-pool4/issues/6) · [Local report](security/SEC-06.md)
+- [SEC-02](https://github.com/vinh-code/hw06-api-testing-pool4/issues/7) · [Local report](security/SEC-02.md)
+- [SEC-03](https://github.com/vinh-code/hw06-api-testing-pool4/issues/8) · [Local report](security/SEC-03.md)
