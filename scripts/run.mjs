@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import newman from 'newman';
+import { checkReferenceControls } from './check-reference-controls.mjs';
 import { environment, makeCollection, makeDataCollection, readCases, root } from './build-collection.mjs';
 
 const revision = '85af3ba875c88283615e22cb108f13e2fccaf0e9';
@@ -35,6 +36,16 @@ for (const filename of ['server.js', 'database.js']) {
 fs.symlinkSync(path.join(sourceBackend, 'node_modules'), path.join(backend, 'node_modules'), 'dir');
 if (mode === 'ci') {
   run('git', ['apply', path.join(root, 'patches', 'ci-reference-contract.patch')], runtime);
+  const controls = checkReferenceControls(path.join(backend, 'server.js'));
+  fs.writeFileSync(path.join(output, 'security-controls.json'),
+    JSON.stringify({ build: 'CI reference patch', mode: 'in-process', cases: controls }, null, 2) + '\n');
+  for (const result of controls) {
+    console.log(`Reference authorization | ${result.id} | ${result.pass ? 'PASS' : 'FAIL'} | ${result.control}`);
+  }
+  if (controls.some((result) => !result.pass)) {
+    fs.rmSync(runtime, { recursive: true, force: true });
+    throw new Error('A reference authorization control failed. See security-controls.json.');
+  }
 }
 
 try {

@@ -44,4 +44,5 @@ jobs:
             raw-results/actions/newman.html
             raw-results/actions/summary.json
             raw-results/actions/header-console.txt
+            raw-results/actions/security-controls.json
           if-no-files-found: warn
