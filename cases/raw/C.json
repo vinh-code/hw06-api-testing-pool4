@@ -1,0 +1,331 @@
+[
+  {
+    "id": "C-01",
+    "title": "Create a fixed coupon with valid fields",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {},
+    "verify": "created",
+    "ci": true
+  },
+  {
+    "id": "C-02",
+    "title": "Create a percent coupon with valid fields",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "type": "percent",
+      "discount_value": 10
+    },
+    "ci": true
+  },
+  {
+    "id": "C-03",
+    "title": "Accept zero as the minimum order amount",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "min_order_amount": 0
+    },
+    "ci": true
+  },
+  {
+    "id": "C-04",
+    "title": "Accept one as the usage limit",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "max_uses_per_user": 1
+    },
+    "ci": true
+  },
+  {
+    "id": "C-05",
+    "title": "Accept a second permitted use",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "max_uses_per_user": 2
+    }
+  },
+  {
+    "id": "C-06",
+    "title": "Accept the smallest positive integer discount",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "discount_value": 1
+    }
+  },
+  {
+    "id": "C-07",
+    "title": "Reject a code already assigned to another coupon",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "code": "BIGBUY"
+    }
+  },
+  {
+    "id": "C-08",
+    "title": "Reject a missing code",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "code"
+    ]
+  },
+  {
+    "id": "C-09",
+    "title": "Reject an empty code",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "code": ""
+    }
+  },
+  {
+    "id": "C-10",
+    "title": "Reject null as a coupon code",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "code": null
+    }
+  },
+  {
+    "id": "C-11",
+    "title": "Reject a numeric coupon code",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "code": 2312
+    }
+  },
+  {
+    "id": "C-12",
+    "title": "Reject an object as coupon code",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "code": {
+        "value": "HW06"
+      }
+    }
+  },
+  {
+    "id": "C-13",
+    "title": "Reject an unknown discount type",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "type": "points"
+    }
+  },
+  {
+    "id": "C-14",
+    "title": "Reject missing type",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "type"
+    ]
+  },
+  {
+    "id": "C-15",
+    "title": "Reject null discount type",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "type": null
+    }
+  },
+  {
+    "id": "C-16",
+    "title": "Reject zero discount value",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "discount_value": 0
+    }
+  },
+  {
+    "id": "C-17",
+    "title": "Reject a negative discount value",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "discount_value": -1
+    }
+  },
+  {
+    "id": "C-18",
+    "title": "Reject a missing discount value",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "discount_value"
+    ]
+  },
+  {
+    "id": "C-19",
+    "title": "Reject a nonnumeric discount value",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "discount_value": "many"
+    }
+  },
+  {
+    "id": "C-20",
+    "title": "Reject an object as a discount value",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "discount_value": {
+        "value": 100
+      }
+    }
+  },
+  {
+    "id": "C-21",
+    "title": "Reject a negative minimum order amount",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "min_order_amount": -1
+    }
+  },
+  {
+    "id": "C-22",
+    "title": "Reject a missing minimum order amount",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "min_order_amount"
+    ]
+  },
+  {
+    "id": "C-23",
+    "title": "Reject a nonnumeric minimum order amount",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "min_order_amount": "large"
+    }
+  },
+  {
+    "id": "C-24",
+    "title": "Accept a minimum order amount just above zero",
+    "basis": "FR-17",
+    "expect": "created",
+    "patch": {
+      "min_order_amount": 1
+    }
+  },
+  {
+    "id": "C-25",
+    "title": "Reject a zero usage limit",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "max_uses_per_user": 0
+    }
+  },
+  {
+    "id": "C-26",
+    "title": "Reject a negative usage limit",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "max_uses_per_user": -1
+    }
+  },
+  {
+    "id": "C-27",
+    "title": "Reject a missing usage limit",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "max_uses_per_user"
+    ]
+  },
+  {
+    "id": "C-28",
+    "title": "Reject a nonnumeric usage limit",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "max_uses_per_user": "unlimited"
+    }
+  },
+  {
+    "id": "C-29",
+    "title": "Reject missing expiration date",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {},
+    "omit": [
+      "expired_at"
+    ]
+  },
+  {
+    "id": "C-30",
+    "title": "Reject a missing expiration value represented by null",
+    "basis": "FR-17",
+    "expect": "reject",
+    "patch": {
+      "expired_at": null
+    }
+  },
+  {
+    "id": "C-31",
+    "title": "Reject a malformed calendar date",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {
+      "expired_at": "not-a-date"
+    }
+  },
+  {
+    "id": "C-32",
+    "title": "Reject coupon creation without authorization",
+    "basis": "FR-12; SEC-02",
+    "expect": "deny",
+    "patch": {},
+    "auth": "none",
+    "ci": true
+  },
+  {
+    "id": "C-33",
+    "title": "Reject coupon creation with an invalid token",
+    "basis": "FR-12; SEC-02",
+    "expect": "deny",
+    "patch": {},
+    "auth": "invalid",
+    "ci": true
+  },
+  {
+    "id": "C-34",
+    "title": "Reject malformed JSON from an authenticated admin",
+    "basis": "API 6.4",
+    "expect": "reject",
+    "patch": {},
+    "wire": "{\"code\":",
+    "ci": true
+  },
+  {
+    "id": "C-35",
+    "title": "Return an identifier and success message on creation",
+    "basis": "API 6.4",
+    "expect": "created",
+    "patch": {
+      "code": "HW06-C-SCHEMA"
+    }
+  }
+]
