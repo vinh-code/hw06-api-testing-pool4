@@ -4,3 +4,4 @@ raw-results/
 *.sqlite
 .playwright-cli/
 output/
+/GIT-COMMIT-LOG.txt
