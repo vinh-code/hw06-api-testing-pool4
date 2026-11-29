@@ -1,0 +1,255 @@
+[
+  {
+    "id": "C-01",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "A successful creation response does not prove usability; apply the created coupon at a qualifying amount and verify the discount.",
+    "correction": {
+      "verify": "created"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-02",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-03",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-04",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-05",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-06",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-07",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "Use the seeded BIGBUY fixture and assert that the records for its code are unchanged after a duplicate attempt.",
+    "correction": {
+      "before": "couponSnapshot",
+      "verify": "duplicateUnchanged"
+    },
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-08",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-09",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-10",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-11",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-12",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-13",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-14",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-15",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-16",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-17",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-18",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-19",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-20",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-21",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-22",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-23",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-24",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-25",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-26",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 explicitly requires a usage limit of at least 1.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-27",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-28",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-29",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-30",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-17 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-31",
+    "draftStatus": "VALID",
+    "reviewReason": "A value that cannot represent a date differs from the documented date-shaped example. The strict request validation assumption applies.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-32",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-12; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-33",
+    "draftStatus": "VALID",
+    "reviewReason": "FR-12; SEC-02 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-34",
+    "draftStatus": "VALID",
+    "reviewReason": "API 6.4 supports the scenario. Compare the response with the documented behavior and record the actual result.",
+    "correction": {},
+    "reviewer": "Codex"
+  },
+  {
+    "id": "C-35",
+    "draftStatus": "INCOMPLETE",
+    "reviewReason": "The API spec does not define the exact acknowledgment keys. Check successful JSON, then confirm the code is visible through the admin list.",
+    "correction": {
+      "title": "Expose the newly created code in the admin list",
+      "verify": "listed"
+    },
+    "reviewer": "Codex"
+  }
+]
